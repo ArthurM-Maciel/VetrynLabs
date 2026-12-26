@@ -1,214 +1,126 @@
-# 🚀 Vetryn Labs - Landing Page
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="marca/1-logo/horizontal/vetryn-horizontal-cor-fundo-escuro.svg">
+  <img src="marca/1-logo/horizontal/vetryn-horizontal-cor.svg" alt="Vetryn Labs" width="240">
+</picture>
 
-Landing page moderna e responsiva para a Vetryn Labs, uma software house especializada em desenvolvimento de sistemas web, mobile, automações e soluções digitais.
+# Vetryn Labs
 
-## 📋 Índice
+Tecnologia que cabe em um clique. A Vetryn Labs é uma software house que cria landing pages, automatiza processos e treina equipes contra phishing.
 
-- [Sobre o Projeto](#sobre-o-projeto)
-- [Tecnologias](#tecnologias)
-- [Estrutura do Projeto](#estrutura-do-projeto)
-- [Instalação](#instalação)
-- [Configuração](#configuração)
-- [Componentes](#componentes)
-- [Deploy](#deploy)
-- [Suporte](#suporte)
+Este repositório guarda o site da empresa e os arquivos da marca.
 
-## 🎯 Sobre o Projeto
+**[Falar no WhatsApp](https://wa.me/5554984364122)** · [vetrynlabs@gmail.com](mailto:vetrynlabs@gmail.com) · [Instagram](https://instagram.com/vetrynlabs) · [LinkedIn](https://www.linkedin.com/in/vetryn-labs-944a52395/)
 
-Esta é a landing page oficial da Vetryn Labs, desenvolvida com React e Vite. A página apresenta:
+![Primeira tela do site: uma tecla verde com a letra V na frente das palavras Um clique](docs/abertura.webp)
 
-- **Hero Section** com animações 3D minimalistas
-- **Sobre Nós** com valores e missão
-- **Serviços** oferecidos pela empresa
-- **Processo de Trabalho** com showcase interativo
-- **Projetos** desenvolvidos
-- **Formulário de Contato** integrado com Formspree
-- **Footer** com informações de contato
+## Por que a Vetryn existe
 
-## 🛠 Tecnologias
+Quase tudo em uma empresa passa por um clique. Ele pode contratar, vender e poupar horas de trabalho. Também pode entregar a senha da empresa para um golpista.
 
-### Core
-- **React 18.3.1** - Biblioteca JavaScript para interfaces
-- **Vite 5.4.0** - Build tool e dev server
-- **Framer Motion 12.23.24** - Biblioteca de animações
+A Vetryn cuida dos dois lados:
 
-### Estilização
-- **Tailwind CSS 4.1.16** - Framework CSS utility-first
-- **PostCSS** - Processador CSS
-- **Autoprefixer** - Prefixos CSS automáticos
+- **O clique certo** precisa ser fácil. É a página que leva o cliente até o WhatsApp e a automação que resolve sozinha o trabalho repetido.
+- **O clique errado** precisa ser reconhecido a tempo. É o teste de phishing, que mostra onde a equipe cairia antes que um golpe de verdade apareça.
 
-### Componentes UI
-- **Tabler Icons** - Ícones SVG
-- **React Icons** - Biblioteca de ícones
+## O que a gente faz
 
-### 3D e Animações
-- **Three.js** - Biblioteca 3D
-- **@react-three/fiber** - React renderer para Three.js
-- **@react-three/drei** - Helpers para React Three Fiber
+Três serviços são o nosso foco:
 
-## 📁 Estrutura do Projeto
+| Serviço | O que entrega |
+| --- | --- |
+| **Landing pages** | Uma página com um objetivo só: fazer o cliente chamar você. Texto e desenho feitos para o negócio, abertura rápida e botão direto para o WhatsApp. |
+| **Automação de processos** | O trabalho repetido passa a acontecer sozinho: entrada e saída de funcionários, avisos, planilhas, relatórios e inteligência artificial para ler e organizar. |
+| **Teste de phishing** | Um golpe de mentira, combinado com a empresa. Depois vêm o relatório de quem clicou e de quem avisou e o treinamento da equipe. |
 
-```
-Vetryn/
-├── public/
-│   ├── images/          # Imagens do time (arthur.jpg, enzo.jpg, lucas.jpg)
-│   └── vite.svg
-├── src/
-│   ├── components/
-│   │   ├── About.jsx              # Seção "Sobre Nós"
-│   │   ├── Contact.jsx            # Formulário de contato
-│   │   ├── FloatingPhone.jsx      # Componente de telefone flutuante
-│   │   ├── Footer.jsx              # Rodapé
-│   │   ├── Hero.jsx                # Seção hero (capa)
-│   │   ├── MacbookShowcase.jsx    # Showcase do Macbook
-│   │   ├── NavbarDemo.jsx         # Navegação
-│   │   ├── Process.jsx            # Processo de trabalho
-│   │   ├── ProcessShowcase.jsx    # Showcase do processo no terminal
-│   │   ├── ProjectCard.jsx        # Card de projeto
-│   │   ├── Projects.jsx           # Seção de projetos
-│   │   ├── Services.jsx           # Seção de serviços
-│   │   ├── TeamModal.jsx          # Modal do time
-│   │   ├── WebsiteBenefits.jsx    # Benefícios
-│   │   ├── ui/                    # Componentes UI reutilizáveis
-│   │   │   ├── EncryptButton.jsx
-│   │   │   ├── macbook-scroll.jsx
-│   │   │   ├── resizable-navbar.jsx
-│   │   │   ├── scroll-text.jsx
-│   │   │   ├── sparkles.jsx
-│   │   │   └── SpotlightButton.jsx
-│   │   └── utils/
-│   │       └── particlePoints.js
-│   ├── lib/
-│   │   └── utils.js               # Utilitários (cn, etc)
-│   ├── styles/
-│   │   └── theme.js               # Configurações de tema
-│   ├── App.jsx                     # Componente principal
-│   ├── App.css
-│   ├── index.css                   # Estilos globais
-│   └── main.jsx                    # Entry point
-├── CONFIGURAR_FORMSPREE.md         # Guia de configuração do email
-├── package.json
-├── vite.config.js
-├── tailwind.config.js
-└── README.md
-```
+Outros três completam o projeto:
 
-## 🚀 Instalação
+| Serviço | O que entrega |
+| --- | --- |
+| **Sistemas web** | Cadastro, agenda, painel e relatório no mesmo lugar, do jeito que a empresa trabalha. |
+| **UI e UX** | Telas claras e fáceis de usar, com protótipo para clicar antes de existir código. |
+| **Branding** | Logo, cores e letra, com um motivo para cada escolha. |
 
-### Pré-requisitos
-- Node.js 18+ e npm (ou yarn/pnpm)
+## O que a gente não faz
 
-### Passos
+- **Sistema pronto de locação ou de agendamento.** O que a gente constrói é feito para a empresa que pediu.
+- **Teste de phishing sem combinar.** A empresa sabe e autoriza antes. O objetivo é treinar, não expor ninguém.
+- **Código antes da aprovação.** Primeiro a pessoa vê, clica e aprova o desenho.
+- **Enfeite sem motivo.** Cor, letra e movimento precisam ajudar alguém a entender ou a agir.
 
-1. **Clone o repositório** (ou copie os arquivos)
+## Como a gente trabalha
+
+1. **Conversa.** Você conta o problema, e a gente pergunta antes de propor.
+2. **Desenho.** Você clica no protótipo e aprova antes de existir código.
+3. **Código.** A gente constrói o que você aprovou.
+4. **No ar.** O site ou sistema entra no ar, e a gente acompanha.
+
+## Tecnologias
+
+| Área | Com o que a gente trabalha |
+| --- | --- |
+| **Sites e interfaces** | React, Next.js, TypeScript, JavaScript, Tailwind CSS e Vite |
+| **3D e movimento** | three.js, WebGL e animação guiada pela rolagem |
+| **Sistemas** | Node.js, C# com .NET, Java, PostgreSQL, Supabase e Docker |
+| **Automação** | Integração entre sistemas e inteligência artificial |
+| **Design** | Figma, do primeiro rascunho ao protótipo |
+
+## O site
+
+A ideia do site é a mesma da empresa: um clique. Tudo nasce de uma tecla, e a pessoa aperta em vez de só ler. Cada parte mostra um serviço funcionando:
+
+- a **automação** aparece quando alguém entra na empresa e os acessos se abrem um por um;
+- o **phishing** é um e-mail falso, com os sinais do golpe marcados na tela;
+- a **landing page** é um anúncio que termina em um pedido no WhatsApp;
+- o **contato** é um teclado que escreve a mensagem para você.
+
+<p align="center">
+  <img src="docs/automacao.webp" width="49%" alt="Crachá da Ana ao lado dos acessos que acendem em verde: e-mail, sistemas, ferramentas e permissões">
+  <img src="docs/phishing.webp" width="49%" alt="E-mail falso com os sinais do golpe circulados e o título 21 segundos">
+  <img src="docs/servicos.webp" width="49%" alt="Seis teclas que formam a palavra Vetryn, uma para cada serviço">
+  <img src="docs/portfolio.webp" width="49%" alt="Projetos do portfólio em duas colunas sobre fundo escuro">
+</p>
+
+### Por que esse desenho
+
+- **O logo** é uma tecla vista de canto. As laterais formam o V, e a peça de cima é a parte que se aperta.
+- **As letras gigantes** fazem a mensagem chegar antes de qualquer parágrafo.
+- **Uma cor por assunto** ajuda a perceber onde um termina e o outro começa.
+- **A rolagem conta a história**, no ritmo de quem lê.
+
+O site respeita a opção de reduzir movimento do sistema, funciona pelo teclado e troca a tecla 3D por uma imagem quando o aparelho não tem WebGL.
+
+### Feito com
+
+- **React** e **Vite**.
+- **three.js** para a tecla em 3D, carregada só na abertura.
+- **Web Audio** para o som da tecla, criado na hora, sem arquivo de áudio.
+- **CSS puro** e rolagem suave escrita para este projeto.
+
+## Como rodar
+
+Precisa do Node.js 18 ou mais novo.
+
 ```bash
-cd "Vetryn Labs Lading page/Vetryn"
-```
-
-2. **Instale as dependências**
-```bash
+git clone https://github.com/ArthurM-Maciel/VetrynLabs.git
+cd VetrynLabs
 npm install
-```
-
-3. **Inicie o servidor de desenvolvimento**
-```bash
 npm run dev
 ```
 
-4. **Acesse no navegador**
-```
-http://localhost:5173
-```
+| Comando | Para que serve |
+| --- | --- |
+| `npm run dev` | Abre o site em `http://localhost:5173` e atualiza a cada mudança. |
+| `npm run build` | Gera a versão final na pasta `dist/`. |
+| `npm run preview` | Mostra a versão final no computador. |
 
-### Scripts Disponíveis
+Textos, links, serviços e projetos ficam em `src/dados.js`. Os logos, em `marca/`.
 
-- `npm run dev` - Inicia o servidor de desenvolvimento
-- `npm run build` - Cria build de produção
-- `npm run preview` - Preview do build de produção
+## Créditos
 
-## ⚙️ Configuração
+- Fonte: [Sofia Sans](https://github.com/lettersoup/Sofia-Sans), sob a [SIL Open Font License](src/fontes/LICENCA-OFL.txt).
+- O tempo de 21 segundos é a mediana até o clique em testes de phishing, segundo o [relatório da Verizon de 2024](https://www.verizon.com/business/resources/reports/dbir/2024/incident-classification-patterns-intro/social-engineering/).
+- Os projetos do portfólio são próprios e de estudo. As marcas citadas pertencem aos seus donos.
 
-### 1. Configurar Formulário de Contato (Formspree)
+## Colaborador
 
-O formulário de contato está configurado para usar Formspree. Para ativar:
-
-1. Acesse [https://formspree.io](https://formspree.io)
-2. Crie uma conta gratuita (pode usar Google/Gmail)
-3. Crie um novo formulário
-4. Copie o **Form ID** (ex: `xvgkqyzw`)
-5. Abra `src/components/Contact.jsx`
-6. Na linha 30, substitua:
-```javascript
-const FORMPREE_FORM_ID = "YOUR_FORM_ID";
-```
-Por:
-```javascript
-const FORMPREE_FORM_ID = "seu-form-id-aqui";
-```
-
-7. No dashboard do Formspree, configure o email de destino:
-   - Vá em **Settings** → **Email Notifications**
-   - Adicione: `vetrynlabs@gmail.com`
-
-📖 **Guia completo**: Veja `CONFIGURAR_FORMSPREE.md` para instruções detalhadas.
-
-### 2. Personalizar Conteúdo
-
-#### Informações da Empresa
-- **Email**: Edite em `src/components/Contact.jsx` (linha 61)
-- **WhatsApp**: Edite em `src/components/Contact.jsx` (linha 47)
-- **Redes Sociais**: Edite em `src/components/Contact.jsx` (linhas 43-74)
-
-#### Serviços
-Edite `src/components/Services.jsx` para modificar os serviços oferecidos.
-
-#### Projetos
-Edite `src/components/Projects.jsx` para adicionar/remover projetos.
-
-#### Time
-Edite `src/components/TeamModal.jsx` para atualizar informações do time.
-
-### 3. Cores e Tema
-
-As cores primárias estão definidas em `src/index.css`:
-
-```css
---color-primary: #12462d;          /* Verde escuro */
---color-primary-content: #7addad;  /* Verde claro */
---color-primary-light: #1c6f47;    /* Verde médio */
---color-primary-dark: #081d13;    /* Verde muito escuro */
-```
-
-## 🧩 Componentes Principais
-
-### Hero (`src/components/Hero.jsx`)
-Seção inicial da página com:
-- Título "Vetryn Labs"
-- Subtítulo e descrição
-- Animações 3D minimalistas (formas geométricas flutuantes)
-
-### Services (`src/components/Services.jsx`)
-Lista de serviços oferecidos:
-- Sistemas Web
-- Aplicativos Mobile
-- Automações de Trabalho
-- UI/UX Design
-- Estruturação e Arquitetura de Escopos
-- Phishing Test / Engenharia Social
-
-### Projects (`src/components/Projects.jsx`)
-Showcase de projetos:
-- Landing Pages Eficientes
-- Phishing Test & Treinamento
-- Automação On/Off Boarding
-- App de Finanças + WhatsApp
-- Dashboard Polícia Civil
-- Sistema de Locação & Agendamento
-
-### Contact (`src/components/Contact.jsx`)
-Formulário de contato com:
-- Campos: Nome, Email, Assunto, Mensagem
-- Integração com Formspree
-- Feedback visual (sucesso/erro)
-- Links para redes sociais
-
+Feito por [Enzo Xavier](https://github.com/Enzoxavierrr), Software Engineer. [Portfólio](https://enzoxavierrr.com.br) · [LinkedIn](https://linkedin.com/in/enzoxavierrr)
