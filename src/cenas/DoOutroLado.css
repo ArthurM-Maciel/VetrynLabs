@@ -1,0 +1,41 @@
+.lado { --curso: 190svh; background: var(--menta); color: var(--tinta); }
+.lado .miolo { display: grid; grid-template: auto 1fr / 1fr calc(455 * var(--u)); padding-top: max(74px, 120 * var(--u)); }
+.lado h2 { grid-column: 1 / -1; }
+.lado-frase { display: block; max-width: 5.4em; margin-top: calc(40 * var(--u)); }
+.pessoa { position: absolute; left: 21.6%; bottom: 0; width: calc(553 * var(--u)); pointer-events: none; }
+.pessoa-olha { transform-origin: 50% 100%; transition: transform .9s var(--sai); }
+.pessoa img { width: 100%; height: auto; transform-origin: 50% 100%; margin-bottom: -9%; }
+.pessoa img.chegou { animation: acena 1.5s .15s ease-in-out; }
+.lado i { font-style: normal; }
+@keyframes acena { 20%, 60% { transform: rotate(1.6deg); } 40%, 80% { transform: rotate(-1.1deg); } }
+.lado-texto { position: relative; grid-column: 2; align-self: end; padding-bottom: calc(150 * var(--u)); }
+.lado-texto .cartaz { font-size: calc(455 * var(--u) / var(--r)); }
+.lado-texto .sub { margin-top: calc(24 * var(--u)); }
+.lado-texto .guia { margin-top: calc(12 * var(--u)); }
+.lado-texto ul { display: flex; flex-wrap: wrap; gap: 0 calc(28 * var(--u)); margin-top: calc(36 * var(--u)); }
+.lado-texto a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: none; }
+
+@media (max-width: 700px) {
+  .cena.longa.lado { height: auto; }
+  .lado .palco { position: relative; top: 0; min-height: 0; }
+  .lado .miolo { grid-template: none / 1fr; padding-top: 60px; }
+  .lado .miolo > * { grid-column: 1; }
+  .lado .cartaz .pal { display: inline-block; }
+  .lado h2 .cartaz .pal:nth-child(2) { margin-left: .19em; }
+  .lado h2 .cartaz .pal:nth-child(3) { display: block; margin-top: .03em; }
+  .lado h2 { position: relative; }
+  .lado-frase { position: absolute; left: 60.5%; top: calc(128 * var(--u)); margin: 0; }
+  .pessoa { position: relative; left: auto; width: calc(316 * var(--u)); margin: calc(32 * var(--u)) auto 0; overflow: clip; overflow-clip-margin: 0px; }
+  .lado-texto { z-index: 1; padding: 28px 0 40px; background: var(--papel); box-shadow: 0 0 0 100vmax var(--papel); clip-path: inset(0 -100vmax); }
+  .lado-texto .cartaz .pal { font-size: calc(var(--larg) * var(--c)); }
+  .lado-texto .cartaz .pal + .pal { margin-left: var(--esp); }
+  .lado-texto .sub { margin-top: 14px; }
+  .lado-texto .guia { margin-top: 4px; line-height: 1.36; }
+  .lado-texto ul { gap: 0 22px; margin-top: 18px; }
+}
+/* tablet em pé: sobra altura, então a pessoa cresce */
+@media (min-width: 701px) and (max-aspect-ratio: 1/1) {
+  .lado .miolo { grid-template-columns: 1fr 42%; }
+  .pessoa { left: -4%; width: 66%; }
+  .lado-texto .cartaz { font-size: calc(var(--larg) * .42 / var(--r)); }
+}

@@ -1,0 +1,22 @@
+.rodape { position: relative; z-index: 1; margin-top: -1px; background: var(--floresta); color: var(--papel); font-size: max(1rem, min(100cqw / 72, 1.2rem)); padding: 0 var(--m); }
+.rodape-dentro { display: grid; grid-template-columns: 34% 24% 19.5% 1fr; padding: 3em 0 1.6em; border-top: 1px solid color-mix(in srgb, currentColor 55%, transparent); }
+.rodape-marca svg { --logo-v: var(--menta); width: 12em; height: auto; }
+.rodape-marca p { margin-top: 1.2em; }
+.rodape h2 { color: var(--menta); font-weight: 700; margin-bottom: .3em; }
+.rodape nav a { display: inline-block; padding: .25em 0; text-decoration: none; }
+.rodape-ano { grid-column: 1 / 4; align-self: center; margin-top: 2em; }
+.rodape-topo { justify-self: end; display: inline-flex; align-items: center; min-height: 44px; margin-top: 2em; font-weight: 700; text-decoration: none; }
+
+@media (max-width: 700px) {
+  .rodape { font-size: 1.0625rem; }
+  .rodape-dentro { grid-template-columns: 1fr auto; gap: 34px 20px; padding: 34px 0 22px; }
+  .rodape-marca { grid-column: 1 / -1; }
+  .rodape-marca svg { width: 178px; }
+  .rodape-marca p { margin-top: 14px; }
+  .rodape nav a { padding: .32em 0; }
+  .rodape nav:nth-of-type(3) { grid-column: 1 / -1; }
+  .rodape nav:nth-of-type(2) { min-width: 116px; }
+  .rodape-ano { grid-column: 1; margin: 0; }
+  .rodape-topo { margin: 0; }
+}
+@media (pointer: coarse) { .rodape nav a { padding-block: .62em; } }

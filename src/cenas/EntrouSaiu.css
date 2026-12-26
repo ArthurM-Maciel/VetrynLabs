@@ -1,0 +1,56 @@
+.entrou { --k: 1.56; --e: .8; --curso: 230svh; background: var(--floresta); color: var(--papel); }
+.entrou .miolo { display: grid; grid-template: auto auto auto / 46% 1fr; align-content: center; row-gap: calc(58 * var(--u)); }
+.entrou-frase { grid-column: 2; }
+.entrou-frase i { display: block; font-style: normal; text-wrap: balance; }
+
+.portas { grid-column: 2; font: 900 calc(var(--larg) * .104)/.76 'Sofia Cartaz', Impact, sans-serif; letter-spacing: -.012em; text-transform: uppercase; color: color-mix(in srgb, var(--papel) 19%, var(--floresta)); }
+.portas li + li { margin-top: .17em; }
+/* a luz é a mesma palavra em verde dentro de uma janela que desliza: só `transform`, nada é redesenhado */
+.porta { position: relative; display: inline-block; }
+.luz { position: absolute; inset: -.3em -.04em -.12em 0; overflow: hidden; color: var(--menta); transform: translateX(calc((var(--q, 0) - 1) * 100%)); }
+.luz > span { display: block; padding-top: .3em; transform: translateX(calc((1 - var(--q, 0)) * 100%)); }
+
+.entrou-pe { grid-column: 2; display: flex; justify-content: space-between; align-items: baseline; gap: 2em; }
+.entrou-pe p { cursor: default; }
+.entrou-dica p { cursor: pointer; white-space: nowrap; }
+.entrou-apoio { text-align: right; }
+
+.pendura { position: absolute; left: calc(72 * var(--u)); top: 50%; width: calc(340 * var(--u)); margin-top: calc(-430 * var(--u)); transform-origin: 50% 0; }
+.cordao { position: absolute; left: 50%; top: calc(190 * var(--u) - 100svh); width: 10%; height: 100svh; margin-left: -5%; background: var(--verde); transform-origin: 50% 0; transition: transform .22s cubic-bezier(.3, 0, .6, 1); }
+.cracha { position: relative; margin-top: calc(122 * var(--u)); height: calc(470 * var(--u)); padding: calc(74 * var(--u)) calc(28 * var(--u)) 0; border-radius: calc(26 * var(--u)); background: var(--papel); color: var(--tinta); font-size: calc(26 * var(--u)); font-weight: 600; line-height: 1.24; transform-origin: 50% -20%; transition: transform .5s cubic-bezier(.3, 1.45, .5, 1); }
+.cracha::before { content: ''; position: absolute; left: 50%; top: calc(24 * var(--u)); width: calc(80 * var(--u)); height: calc(16 * var(--u)); margin-left: calc(-40 * var(--u)); border-radius: 1em; background: var(--floresta); }
+.cracha-logo { width: calc(138 * var(--u)); }
+.cracha .cartaz { font-size: calc(200 * var(--u)); margin: calc(58 * var(--u)) 0 calc(50 * var(--u)) calc(-2 * var(--u)); }
+[data-dentro='false'] .cordao { transform: translateY(calc(-130 * var(--u))); }
+[data-dentro='false'] .cracha { transform: translate(calc(-30 * var(--u)), calc(34 * var(--u))) rotate(-12deg); }
+
+/* sete quadros da tecla 3D em uma foto só: apertar é trocar de quadro */
+.tecla-branca { position: absolute; left: calc(67 * var(--u)); top: 50%; margin-top: calc(94 * var(--u)); width: calc(440 * var(--u)); aspect-ratio: 1; border-radius: 30%; pointer-events: none; }
+.tecla-branca span { position: absolute; inset: 0; overflow: hidden; }
+.tecla-branca::after { content: ''; position: absolute; inset: 19% 20% 21%; pointer-events: auto; }
+.tecla-branca:focus-visible { outline: none; }
+.tecla-branca:focus-visible::after { outline: 3px solid var(--menta); outline-offset: 2px; border-radius: 22%; }
+.tecla-branca img { width: 700%; max-width: none; height: 100%; }
+.tecla-branca:is(:active, .fundo) img { transform: translateX(-85.7143%) !important; }
+
+@media (max-width: 700px) {
+  .entrou { --e: 1; --curso: 190svh; --u: min(100cqw / 390, max(100svh, 560px) / 872, 1.25px); }
+  .entrou .miolo { display: flex; flex-direction: column; min-height: var(--H); padding: 0 0 26px; }
+  .pendura { left: calc(-6 * var(--u)); top: 0; margin: 0; width: calc(170 * var(--u)); }
+  .cordao { top: calc(80 * var(--u) - 100svh); }
+  [data-dentro='false'] .cordao { transform: translateY(calc(-40 * var(--u))); }
+  .cracha { margin-top: calc(56 * var(--u)); height: calc(235 * var(--u)); padding: calc(37 * var(--u)) calc(14 * var(--u)) 0; border-radius: calc(13 * var(--u)); font-size: max(12px, 14 * var(--u)); }
+  .cracha::before { top: calc(12 * var(--u)); width: calc(40 * var(--u)); height: calc(8 * var(--u)); margin-left: calc(-20 * var(--u)); }
+  [data-dentro='false'] .cracha { transform: translate(calc(-20 * var(--u)), calc(30 * var(--u))) rotate(-12deg); }
+  .cracha-logo { width: calc(72 * var(--u)); }
+  .cracha .cartaz { margin: calc(28 * var(--u)) 0 calc(23 * var(--u)); }
+  .cracha .cartaz .pal { font-size: calc(100 * var(--u)); }
+  .entrou-frase { margin: calc(66 * var(--u)) 58px 0 calc(188 * var(--u)); min-height: calc(225 * var(--u)); }
+  .entrou .frase { font-size: min(var(--frase), 26 * var(--u)); }
+  .portas { font-size: min(var(--larg) * .2105, 74 * var(--u)); margin-top: calc(22 * var(--u)); }
+  .entrou-pe { display: block; flex: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 10px; margin-top: calc(28 * var(--u)); }
+  .entrou-dica { font-size: var(--frase); line-height: 1.2; }
+  .entrou-dica span { display: block; }
+  .entrou-apoio { text-align: left; max-width: calc(var(--larg) - 150 * var(--u)); text-wrap: balance; }
+  .tecla-branca { left: auto; top: auto; margin: 0; right: calc(-24 * var(--u)); bottom: calc(-2 * var(--u) + max(0px, (100svh - 700px) * .12)); width: clamp(190 * var(--u), 200 * var(--u) + (100svh - 700px) * .24, 236 * var(--u)); }
+}

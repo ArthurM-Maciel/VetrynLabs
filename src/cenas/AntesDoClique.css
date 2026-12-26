@@ -1,0 +1,45 @@
+.antes { --e: .82; --curso: 170svh; background: #fff; color: var(--tinta); }
+.antes .miolo { align-self: center; }
+.passos { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: calc(28 * var(--u)); margin-top: calc(64 * var(--u)); }
+.passos li { display: grid; grid-template-rows: subgrid; grid-row: span 2; align-items: end; }
+.passos .guia { max-width: 11em; text-wrap: pretty; margin-top: calc(6 * var(--u)); }
+.passos li > div:last-child { position: relative; align-self: start; padding-top: calc(72 * var(--u)); }
+.passos :is(h3, .guia) { opacity: var(--luz, 1); }
+/* o fio enche com a rolagem e liga uma etapa na outra: cada uma cuida do seu pedaço */
+.passos li > div:last-child::before, .passos li > div:last-child::after { content: ''; position: absolute; left: 0; right: calc(-29 * var(--u)); top: calc(34 * var(--u)); height: max(3px, 4 * var(--u)); background: color-mix(in srgb, var(--tinta) 13%, #fff); }
+.passos li > div:last-child::after { background: var(--verde); transform: scaleX(var(--fio, 1)); transform-origin: 0 50%; }
+.passos li:last-child > div:last-child::before, .passos li:last-child > div:last-child::after { right: 0; }
+
+.fase { position: relative; width: calc(var(--t) * var(--u)); aspect-ratio: 1; }
+.fase-0 { --t: 194; } .fase-1 { --t: 219; } .fase-2 { --t: 245; } .fase-3 { --t: 307; }
+.fase svg { width: 100%; height: 100%; overflow: visible; }
+.fase :is(.rascunho, .desenho path) { fill: none; stroke: var(--tinta); stroke-width: 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.fase .rascunho { stroke-dasharray: 9 10; }
+.fase :is(.rascunho, .desenho, .cor, .selecao, img) { opacity: 0; transition: opacity .22s linear, transform .5s var(--sai); }
+.fase .cor { transform-origin: 458px 690px; transform: translateY(14px) scale(1, .96); }
+.fase[data-fase='0'] .rascunho, .fase[data-fase='1'] :is(.desenho, .selecao), .fase[data-fase='2'] .cor, .fase[data-fase='3'] img { opacity: 1; transform: none; }
+.selecao { position: absolute; inset: -4.5%; border: 2px solid var(--verde); transform: scale(1.06); }
+.selecao i { position: absolute; width: 12px; height: 12px; margin: -7px; background: #fff; border: 2px solid var(--verde); }
+.selecao i:nth-child(2) { left: 100%; } .selecao i:nth-child(3) { top: 100%; } .selecao i:nth-child(4) { left: 100%; top: 100%; }
+/* a foto da tecla tem folga para a sombra: entra maior que o desenho e encaixa nele */
+.fase img { position: absolute; left: -40.4%; top: -37.8%; width: 176.6%; max-width: none; height: auto; transform: translateY(3%); }
+
+@media (max-width: 700px) {
+  .antes { --e: 1; }
+  .cena.longa.antes { height: auto; }
+  .antes .palco { position: relative; top: 0; min-height: 0; }
+  .antes .miolo { padding: 58px 0 56px; }
+  .passos li > div:last-child { padding: 0; }
+  .passos li > div:last-child::before, .passos li > div:last-child::after { display: none; }
+  .antes .cartaz .pal { display: inline-block; }
+  .antes .cartaz .pal:nth-child(2) { margin-left: .19em; }
+  .antes .cartaz .pal:nth-child(3) { display: block; margin: .06em 0 0; }
+  .passos { display: grid; grid-template-columns: 1fr; row-gap: calc(52 * var(--u)); margin-top: calc(56 * var(--u)); }
+  .passos li { grid-row: auto; grid-template: auto / calc(142 * var(--u)) 1fr; align-items: center; }
+  .passos li > div:last-child { align-self: center; }
+  .passos .fase { --t: 96; margin-left: calc(10 * var(--u)); }
+  .passos h3 { margin: 0; font-size: 1.5rem; }
+  .passos .guia { line-height: 1.36; margin-top: 3px; }
+  .fase :is(.rascunho, .desenho path) { stroke-width: 2.5; }
+  .fase .rascunho { stroke-dasharray: 7 6; }
+}
