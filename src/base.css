@@ -1,0 +1,87 @@
+@font-face { font-family: 'Sofia Cartaz'; src: url('./fontes/sofia-extra-condensed.woff2') format('woff2'); font-weight: 1 1000; font-display: block; }
+@font-face { font-family: 'Sofia'; src: url('./fontes/sofia.woff2') format('woff2'); font-weight: 1 1000; font-display: swap; }
+
+:root {
+  --papel: #e4ebe1; --tinta: #07170e; --verde: #0c8f4c; --floresta: #0b3b25; --menta: #8ff0bd;
+  --amarelo: #ffc21f; --cafe: #171003; --vivo: #14b566; --noite: #04190e;
+  --sai: cubic-bezier(.16, 1, .3, 1);
+  --raio: clamp(18px, 2.2vw, 36px);
+  --m: max(18px, 2.4vw, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--papel); }
+body { margin: 0; overflow-x: clip; color: var(--tinta); font: 450 1rem/1.4 'Sofia', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, figure, fieldset, legend { margin: 0; padding: 0; border: 0; font-size: inherit; font-weight: inherit; list-style: none; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: .09em; }
+/* a barrinha dos links: entra pela esquerda e sai pela direita. `.fixa` já mostra um fio claro antes do mouse */
+.linha { position: relative; display: inline-block; text-decoration: none; }
+.linha::before, .linha::after { content: ''; position: absolute; left: 0; right: 0; bottom: -.16em; height: max(2px, .09em); border-radius: 1em; background: currentColor; }
+.linha::before { opacity: 0; }
+.linha.fixa::before { opacity: .38; }
+.linha::after { transform: scaleX(0); transform-origin: 100% 50%; transition: transform .55s cubic-bezier(.65, 0, .1, 1); }
+:is(a, button):is(:hover, :focus-visible) .linha::after { transform: none; transform-origin: 0 50%; }
+@media (hover: none) { .linha.fixa::before { opacity: 1; } }
+img, svg { display: block; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; text-align: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+[tabindex='-1']:focus { outline: none; }
+.inteiro { white-space: nowrap; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- a cena ----------
+   `--u` é um pixel do desenho de 1440 x 900 (no celular, de 390 de largura). Tudo cresce junto,
+   e os textos têm um mínimo em rem para nunca ficarem pequenos nem ignorarem o zoom da pessoa. */
+.site { container-type: inline-size; }
+.cena {
+  --e: .86; --H: max(100svh, 600px); --u: calc(min(100cqw / 1440, var(--H) / 900) * var(--e)); --larg: calc(min(100cqw - 2 * var(--m), var(--H) * var(--k, 1.7)) * var(--e));
+  --texto: max(1rem, 20 * var(--u)); --guia: max(1.0625rem, 24 * var(--u)); --sub: max(1.125rem, 28 * var(--u)); --frase: max(1.5rem, 44 * var(--u));
+  position: relative; overflow: clip; isolation: isolate; font-size: var(--texto); -webkit-tap-highlight-color: transparent;
+  margin-top: calc(-1 * var(--raio)); padding-bottom: var(--raio); border-radius: var(--raio) var(--raio) 0 0;
+}
+/* o palco é a tela. Quando a cena tem `--curso`, ele fica preso e a rolagem conta a história */
+.palco { position: sticky; top: var(--fixa, 0px); display: grid; min-height: var(--H); }
+.cena.longa { height: calc(var(--H) + var(--curso) + var(--raio)); }
+.miolo { position: relative; width: var(--larg); margin-inline: auto; }
+.frase { font-size: var(--frase); font-weight: 700; line-height: 1.2; letter-spacing: -.005em; }
+.sub { font-size: var(--sub); font-weight: 700; line-height: 1.25; }
+.guia { font-size: var(--guia); line-height: 1.38; }
+
+/* ---------- letra de cartaz ---------- */
+.cartaz { display: block; white-space: nowrap; font: 900 calc(var(--larg) / var(--r))/.76 'Sofia Cartaz', Impact, sans-serif; letter-spacing: -.012em; text-transform: uppercase; }
+.cartaz .pal { display: inline-block; }
+.cartaz .pal + .pal:not(.junto) { margin-left: var(--esp); }
+.cartaz b { display: inline-block; font-weight: inherit; transform-origin: 50% 91%; }
+
+/* ---------- troca: dois estados no mesmo lugar, sem empurrar nada ---------- */
+.troca { display: grid; }
+.troca > * { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .14s linear, visibility 0s .14s; }
+.troca > .viva { visibility: visible; opacity: 1; transition: opacity .3s .12s linear, visibility 0s .12s; }
+.troca.letras > * { opacity: 1; transition: visibility 0s .2s; }
+.troca.letras > * b { transform: scale(1, 0); transition: transform .2s cubic-bezier(.6, 0, .9, .4); }
+.troca.letras > .viva { transition: visibility 0s; }
+.troca.letras > .viva b { transform: none; transition: none; }
+.troca.letras.mudou > .viva b { animation: salto .56s calc(110ms + var(--i) * 28ms) backwards; }
+@keyframes salto {
+  0% { transform: scale(1, 0); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  42% { transform: scale(.97, 1.13); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  70% { transform: scale(1.012, .965); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
+}
+
+@media (max-width: 700px) {
+  .cena {
+    --e: 1; --H: max(100svh, 580px); --u: min(100cqw / 390, 1.25px); --larg: min(100cqw - 2 * var(--m), 460px);
+    --texto: 1.0625rem; --guia: 1.0625rem; --sub: 1.0625rem; --frase: clamp(1.375rem, 26 * var(--u), 2rem);
+  }
+  .cartaz .pal { display: block; width: max-content; font-size: min(var(--larg) * var(--c), var(--max, 100cqw)); }
+  .cartaz .pal + .pal:not(.junto) { margin-left: 0; }
+  .so-pc { display: none !important; }
+}
+@media (min-width: 701px) { .so-cel { display: none !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .palco { position: relative; top: 0; }
+  .cena.longa { height: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation-duration: .01ms !important; animation-delay: 0s !important; }
+}
