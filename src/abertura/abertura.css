@@ -1,0 +1,85 @@
+.abertura {
+  --k: min(28vw, 45svh);           /* largura da tecla na tela */
+  --cx: 33.5vw; --cy: calc(100svh * .705); /* centro da tecla */
+  --pe: calc(100svh * .52);        /* linha em que as letras pisam */
+  position: relative; height: calc(100svh + var(--raio)); min-height: 300px; padding-bottom: var(--raio); overflow: hidden; isolation: isolate;
+  background: var(--fundo, #e4ebe1); color: var(--tinta, #07170e);
+  font: 450 clamp(1rem, .86rem + .42vw, 2rem)/1.34 'Sofia', system-ui, sans-serif;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+
+/* a onda é a base da própria tecla crescendo pelo chão da página, na mesma perspectiva */
+.camadas { position: absolute; inset: 0; z-index: 1; isolation: isolate; }
+.camada { position: absolute; inset: 0; visibility: hidden; }
+.camada.viva { visibility: visible; }
+.onda { position: absolute; left: var(--cx); top: var(--cy); width: 600px; height: 600px; margin: -300px 0 0 -300px; border-radius: 17%; visibility: hidden; }
+
+/* a palavra nasce atrás da tecla. O tamanho vem do JavaScript, que mede a letra de verdade */
+.palavra { position: absolute; left: 0; top: 0; white-space: nowrap; font: 900 100px/1 'Sofia Cartaz', Impact, sans-serif; letter-spacing: -.012em; }
+.silaba { display: inline-block; }
+.silaba.com-espaco { margin-right: .13em; }
+.palavra b { display: inline-block; font-weight: inherit; transform-origin: 50% var(--base, 80%); }
+
+.tecla { position: absolute; z-index: 3; left: var(--cx); top: var(--cy); width: calc(var(--k) * 2.15); height: calc(var(--k) * 2.15); transform: translate(-50%, -50%); pointer-events: none; }
+.tecla canvas, .tecla img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.aperta { position: absolute; inset: 24% 23% 25%; border-radius: 22%; pointer-events: auto; -webkit-touch-callout: none; }
+.aperta:focus-visible { outline-offset: 2px; border-radius: 22%; }
+
+.topo { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: calc(var(--m) * .55) var(--m); font-weight: 600; }
+.topo a, .topo button { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.topo { min-height: calc(var(--m) * 1.1 + 48px); padding-right: calc(var(--m) + 48px + clamp(14px, 2.2vw, 36px)); }
+.topo-lado { display: flex; gap: clamp(16px, 2.5vw, 40px); }
+.marca svg { width: max(116px, 6.4em); height: auto; overflow: visible; }
+.logo-v { fill: var(--logo-v, #0c8f4c); }
+.som { font-weight: 450; }
+
+.legenda { position: absolute; z-index: 4; inset: auto var(--m) var(--m) 57vw; display: flex; justify-content: space-between; align-items: flex-end; gap: 3vw; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity .16s linear, visibility 0s .16s; }
+.legenda p { max-width: 23ch; text-wrap: balance; transform: translateY(.7em); transition: transform .2s linear; }
+.legenda p:last-of-type { text-align: right; }
+.legenda.viva { visibility: visible; opacity: 1; transition: opacity .4s .42s linear, visibility 0s .42s; }
+.legenda.viva p { transform: none; transition: transform .8s .42s var(--sai); }
+.legenda.viva p:last-of-type { transition-delay: .5s; }
+.legenda a { pointer-events: auto; display: block; white-space: nowrap; font-size: max(.78em, 12px); text-underline-offset: .2em; }
+
+.dica { position: absolute; z-index: 4; left: calc(var(--cx) + var(--k) * .62); top: calc(var(--cy) - .7em); white-space: pre-line; font-weight: 700; font-variant-numeric: tabular-nums; pointer-events: none; }
+.dica span { display: block; transition: opacity .2s linear; }
+.dica.troca span { opacity: 0; }
+
+/* enquanto o símbolo do carregamento voa até aqui, o do topo espera */
+.pousando .logo-simbolo { visibility: hidden; }
+
+/* antes da abertura: tudo pronto e quieto atrás do fundo liso */
+/* o símbolo não entra nesta lista: ele chega voando e não pode clarear no pouso */
+.abertura:not(.aberta) :is(.topo-lado, .marca svg > path, .dica) { opacity: 0; }
+.topo-lado, .marca svg > path, .dica { transition: opacity .6s linear; }
+.abertura:not(.aberta) .camadas { visibility: hidden; }
+.abertura:not(.aberta) .camada.viva { visibility: hidden; }
+.tecla { transition: opacity .1s linear; }
+.abertura:not(.aberta) .tecla { opacity: 0; }
+.marca, .logo-v, .topo-lado > *, .dica { transition: color .12s linear, fill .12s linear, opacity .6s linear; }
+
+/* Celular em pé: outro desenho. A palavra vira cartaz de três sílabas e a tecla encaixa ao lado da última */
+@media (max-aspect-ratio: 4/5) {
+  .abertura { --k: min(52vw, 27svh); --cx: 65.5vw; --cy: calc(100svh * .715); --pe: calc(100svh * .65); }
+  .silaba { display: block; width: max-content; line-height: .765; }
+  .silaba.com-espaco { margin-right: 0; }
+  .legenda { gap: 20px; font-size: 1rem; left: var(--m); }
+  .legenda p { max-width: 21ch; }
+  .dica { left: var(--m); top: calc(100svh * .725); }
+}
+
+@media (max-width: 700px) { .topo .som, .fala span span { display: none; } }
+
+/* celular pequeno em pé e celular deitado */
+@media (max-aspect-ratio: 4/5) and (max-height: 700px) { .abertura { --k: min(50vw, 25svh); --cy: calc(100svh * .69); --pe: calc(100svh * .635); } }
+@media (min-aspect-ratio: 4/5) and (max-height: 480px) {
+  .abertura { --cx: 30vw; --k: min(28vw, 47svh); --cy: calc(100svh * .715); --pe: calc(100svh * .55); font-size: .9375rem; }
+  .topo { min-height: 52px; padding-block: 2px; }
+  .legenda { left: 50vw; }
+  .legenda p { max-width: 25ch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legenda, .legenda p, .legenda.viva, .legenda.viva p, .topo-lado, .dica, .dica span { transition-duration: .01ms; transition-delay: 0s; }
+  .legenda p { transform: none; }
+}
