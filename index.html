@@ -1,13 +1,55 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vetryn - Digital Solutions</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Vetryn Labs</title>
+    <!-- a página conta uma história: recarregar recomeça do topo -->
+    <script>history.scrollRestoration = 'manual'; if (location.hash && (performance.getEntriesByType('navigation')[0] || {}).type === 'reload') history.replaceState(null, '', location.pathname + location.search);</script>
+    <meta name="description" content="Landing pages, automação de processos e teste de phishing para empresas. Aperte a tecla e veja o que cabe em um clique." />
+    <meta name="theme-color" content="#e4ebe1" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Vetryn Labs" />
+    <meta property="og:description" content="Landing pages, automação e teste de phishing, a um clique." />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Uma tecla verde com a letra V na frente das palavras Um clique" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/src/fontes/sofia-extra-condensed.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- tela de carregamento: aparece antes de qualquer script. Quem move e tira é src/carga.js -->
+    <style>
+      #carga { position: fixed; inset: 0; z-index: 60; background: #e4ebe1; color: #07170e; font: 600 1rem/1.4 system-ui, sans-serif; }
+      #carga div { position: absolute; left: 50%; top: 50%; width: 76px; height: 75.5px; margin: -48px 0 0 -38px; transform-origin: 0 0; }
+      #carga svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+      #carga .peca { transform: translateY(-15px); animation: carga-flutua 1.1s ease-in-out infinite alternate; }
+      #carga i { position: absolute; left: 50%; top: 50%; width: 76px; height: 2px; margin: 52px 0 0 -38px; overflow: hidden; border-radius: 2px; background: rgb(7 23 14 / .16); transition: opacity .18s linear; }
+      #carga i::after { content: ''; position: absolute; inset: 0; background: #0c8f4c; transform: scaleX(var(--k, .08)); transform-origin: 0 50%; transition: transform .5s cubic-bezier(.3, 0, .2, 1); }
+      #carga a { position: absolute; left: 0; right: 0; top: calc(50% + 76px); padding: 12px; text-align: center; color: inherit; visibility: hidden; animation: carga-ajuda 0s 10s forwards; }
+      @keyframes carga-flutua { to { transform: translateY(-7px); } }
+      @keyframes carga-ajuda { to { visibility: visible; } }
+      @media (prefers-reduced-motion: reduce) { #carga .peca { transform: none; animation: none; } #carga i::after { transition: none; } }
+    </style>
+    <noscript><style>#carga { display: none; }</style></noscript>
   </head>
   <body>
+    <div id="carga" role="status" aria-label="Carregando">
+      <div><svg viewBox="0 8.4 242.6 240.9" aria-hidden="true"><path fill="#07170e" d="M0 88.17C0 71.7 6.55 68.99 18.2 80.63L115.92 178.35C119.36 181.8 123.24 181.8 126.68 178.35L224.4 80.63C236.05 68.99 242.6 71.7 242.6 88.17L242.6 130.29C242.6 133.11 241.48 135.82 239.48 137.82L134.22 243.08C125.95 251.35 116.65 251.35 108.38 243.08L3.12 137.82C1.12 135.82 0 133.11 0 130.29Z" /></svg><svg class="peca" viewBox="0 8.4 242.6 240.9" aria-hidden="true"><path fill="#0c8f4c" d="M105.15 16.15C115.49 5.81 127.11 5.81 137.45 16.15L185.16 63.86C195.49 74.19 195.49 85.82 185.16 96.16L137.45 143.86C127.11 154.2 115.49 154.2 105.15 143.86L57.44 96.16C47.11 85.82 47.11 74.19 57.44 63.86Z" /></svg></div>
+      <i></i>
+      <a href="https://wa.me/5554984364122">Demorou para abrir? Fale no WhatsApp</a>
+    </div>
     <div id="root"></div>
+    <noscript>
+      <div style="max-width: 36rem; margin: 12vh auto; padding: 0 1.25rem; font: 1.125rem/1.5 system-ui, sans-serif">
+        <h1>Vetryn Labs</h1>
+        <p>Landing pages, automação de processos e teste de phishing. Também sistemas web, UI e UX e branding.</p>
+        <p><a href="https://wa.me/5554984364122">Falar no WhatsApp</a> ou <a href="mailto:vetrynlabs@gmail.com">vetrynlabs@gmail.com</a></p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

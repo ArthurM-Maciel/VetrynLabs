@@ -1,50 +1,34 @@
-import NavbarDemo from "@/components/NavbarDemo";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import WebsiteBenefits from "@/components/WebsiteBenefits";
-import Services from "@/components/Services";
-import MacbookShowcase from "@/components/MacbookShowcase";
-import Process from "@/components/Process";
-import Projects from "@/components/Projects";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import SafeComponent from "@/components/SafeComponent";
+import { useEffect, useRef, useState } from 'react';
+import { pintaBarra } from './pagina';
+import { ligaRolagem } from './rolagem';
+import Abertura from './abertura/Abertura';
+import EntrouSaiu from './cenas/EntrouSaiu';
+import NaoClique from './cenas/NaoClique';
+import AquiSim from './cenas/AquiSim';
+import Servicos from './cenas/Servicos';
+import Portfolio from './cenas/Portfolio';
+import AntesDoClique from './cenas/AntesDoClique';
+import DoOutroLado from './cenas/DoOutroLado';
+import SuaVez from './cenas/SuaVez';
+import Rodape from './cenas/Rodape';
 
-function App() {
+export default function App() {
+  const site = useRef(null), [pedido, pede] = useState('landing');
+  useEffect(() => { if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); const barra = pintaBarra(site.current), rolagem = ligaRolagem(site.current); return () => { barra(); rolagem(); }; }, []);
   return (
-    <div className="min-h-screen bg-white">
-      <SafeComponent name="NavbarDemo">
-        <NavbarDemo />
-      </SafeComponent>
-      <SafeComponent name="Hero">
-        <Hero />
-      </SafeComponent>
-      <SafeComponent name="About">
-        <About />
-      </SafeComponent>
-      <SafeComponent name="WebsiteBenefits">
-        <WebsiteBenefits />
-      </SafeComponent>
-      <SafeComponent name="Services">
-        <Services />
-      </SafeComponent>
-      <SafeComponent name="MacbookShowcase">
-        <MacbookShowcase />
-      </SafeComponent>
-      <SafeComponent name="Process">
-        <Process />
-      </SafeComponent>
-      <SafeComponent name="Projects">
-        <Projects />
-      </SafeComponent>
-      <SafeComponent name="Contact">
-        <Contact />
-      </SafeComponent>
-      <SafeComponent name="Footer">
-        <Footer />
-      </SafeComponent>
+    <div className="site" ref={site}>
+      <Abertura />
+      <main>
+        <EntrouSaiu />
+        <NaoClique />
+        <AquiSim />
+        <Servicos pede={pede} />
+        <Portfolio />
+        <AntesDoClique />
+        <DoOutroLado />
+        <SuaVez pedido={pedido} pede={pede} />
+      </main>
+      <Rodape />
     </div>
   );
 }
-
-export default App;
