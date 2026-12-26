@@ -1,0 +1,28 @@
+/* `--capa` e `--risco` são a letra e o fundo da cena que está no topo, trocados. Quem muda é pagina.js */
+.menu { --capa: #07170e; --risco: #e4ebe1; position: fixed; z-index: 40; top: calc(var(--m) * .55); right: var(--m); color: var(--risco); opacity: 0; visibility: hidden; transition: opacity .5s .25s linear, visibility 0s .25s; -webkit-tap-highlight-color: transparent; }
+.pronto .menu { opacity: 1; visibility: visible; }
+
+.menu-tecla { position: relative; z-index: 1; display: block; width: 48px; height: 48px; padding-bottom: 5px; border-radius: 13px; background: color-mix(in srgb, var(--capa) 58%, var(--risco)); transition: background .25s linear; }
+.menu-tecla span { position: relative; display: block; height: 100%; border-radius: 12px; background: var(--capa); transition: transform .16s cubic-bezier(.3, 0, .3, 1), background .25s linear; }
+.menu-tecla:active span, [data-aberto='true'] .menu-tecla span { transform: translateY(4px); }
+.menu-tecla:focus-visible { outline-color: var(--capa); outline-offset: 3px; border-radius: 13px; }
+.menu-tecla i { position: absolute; left: 13px; right: 13px; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; background: var(--risco); transition: transform .38s var(--sai), background .25s linear; }
+.menu-tecla i:nth-child(1) { transform: translateY(-7px); }
+.menu-tecla i:nth-child(3) { transform: translateY(7px); }
+@media (hover: hover) { .menu-tecla:hover i:nth-child(1) { transform: translateY(-8.5px); } .menu-tecla:hover i:nth-child(3) { transform: translateY(8.5px); } }
+[data-aberto='true'] .menu-tecla i:nth-child(1) { transform: rotate(45deg); }
+[data-aberto='true'] .menu-tecla i:nth-child(2) { transform: scaleX(0); }
+[data-aberto='true'] .menu-tecla i:nth-child(3) { transform: rotate(-45deg); }
+
+/* o painel sai de dentro da tecla */
+.menu-painel { --linha: 46px; position: absolute; right: 0; top: 58px; width: min(300px, 100vw - 2 * var(--m)); max-height: calc(100svh - var(--m) - 66px); overflow: hidden auto; padding: 16px 22px 12px; border-radius: 22px; background: var(--capa); box-shadow: 0 0 0 7px var(--risco); transform-origin: calc(100% - 24px) -34px; transform: scale(.72); opacity: 0; visibility: hidden; transition: transform .2s cubic-bezier(.5, 0, .9, .5), opacity .14s linear, visibility 0s .2s; }
+[data-aberto='true'] .menu-painel { transform: none; opacity: 1; visibility: visible; transition: transform .46s var(--sai), opacity .12s linear, visibility 0s; }
+.menu ul { position: relative; }
+/* a peça de cima do logo mostra onde você está e acompanha o mouse */
+.menu ul::before { content: ''; position: absolute; left: 1px; top: calc(var(--linha) / 2 - 6px); width: 11px; height: 11px; border-radius: 28%; background: currentColor; transform: translateY(calc(var(--onde) * var(--linha))) rotate(45deg); transition: transform .4s var(--sai); }
+.menu li a { display: flex; align-items: center; height: var(--linha); padding: .12em 0 0 28px; font: 900 1.875rem/1 'Sofia Cartaz', Impact, sans-serif; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.menu a:focus-visible, .menu-pe button:focus-visible { outline-offset: -3px; border-radius: 8px; }
+.menu-pe { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; padding-top: 6px; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); font-weight: 600; }
+.menu-pe > * { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; white-space: nowrap; }
+
+@media (max-height: 480px) { .menu { top: 2px; } .menu-painel { --linha: 44px; top: 54px; width: min(440px, 100vw - 2 * var(--m)); padding-block: 8px; } }

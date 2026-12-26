@@ -1,0 +1,21 @@
+.cursor { position: fixed; z-index: 50; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .2s linear; will-change: transform; }
+.com-cursor .cursor { opacity: 1; }
+.cursor i { position: absolute; width: 96px; height: 96px; margin: -48px; border-radius: 24%; transform: rotate(-12deg) scale(.42); transition: transform .45s var(--sai), opacity .2s linear; }
+.cursor i::before, .cursor i::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.cursor i::before { border: 4px solid currentColor; opacity: .5; transition: opacity .2s linear; }
+.cursor i::after { background: var(--menta); box-shadow: inset 0 -7px 0 rgb(4 25 14 / .16); opacity: 0; transition: opacity .2s linear; }
+.cursor span { position: absolute; width: 96px; margin: -.65em 0 0 -48px; text-align: center; color: var(--tinta); font-size: 1.0625rem; font-weight: 700; line-height: 1.3; opacity: 0; transition: opacity .12s linear; }
+.cursor[data-modo='toca'] i { transform: rotate(0) scale(.68); }
+.cursor[data-modo='toca'] i::before { opacity: .26; }
+.cursor[data-modo='some'] i { opacity: 0; transform: rotate(0) scale(1.1); }
+.cursor[data-modo='fala'] i { transform: rotate(-6deg) scale(1); }
+.cursor[data-modo='fala'] i::before { opacity: 0; }
+.cursor[data-modo='fala'] i::after { opacity: 1; }
+.cursor[data-modo='fala'] span { opacity: 1; transition-delay: .1s; }
+.cursor.fundo i { scale: .82; transition-duration: .1s; }
+
+@media (hover: hover) and (pointer: fine) {
+  html { cursor: url('/cursor/v.png') 7 7, auto; cursor: image-set(url('/cursor/v.png') 1x, url('/cursor/v@2x.png') 2x) 7 7, auto; }
+  a, button, label, .entrou-dica p, .tecla-plana, .tecla-plana input, [data-cursor] { cursor: url('/cursor/v-toca.png') 7 7, pointer; cursor: image-set(url('/cursor/v-toca.png') 1x, url('/cursor/v-toca@2x.png') 2x) 7 7, pointer; }
+  :is(a, button, label, [data-cursor]):active { cursor: url('/cursor/v-fundo.png') 7 7, pointer; cursor: image-set(url('/cursor/v-fundo.png') 1x, url('/cursor/v-fundo@2x.png') 2x) 7 7, pointer; }
+}
