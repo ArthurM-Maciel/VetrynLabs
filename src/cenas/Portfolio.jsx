@@ -46,9 +46,10 @@ export default function Portfolio() {
             <p className="ressalva">Projetos próprios e de estudo. As marcas citadas pertencem aos seus donos.</p>
           </div>
           <div className="projetos" ref={lista}>
-            <div className="coluna-a"><Projeto p={projetos.audi} className="audi" /><Projeto p={projetos.pagbank} className="pagbank" /></div>
-            <div className="coluna-b"><Projeto p={projetos.ferrari} className="ferrari" /><Projeto p={projetos.ohpe} className="ohpe" /></div>
-            <a className="vaga" {...linkPara('contato')}><span className="frase">O próximo é&nbsp;o&nbsp;seu.</span><b><span className="linha fixa">Começar um projeto</span></b></a>
+            <div className="coluna-a"><Projeto p={projetos.audi} className="audi" /><Projeto p={projetos.aljoale} className="aljoale" /><Projeto p={projetos.pagbank} className="pagbank" /></div>
+            {/* a vaga ocupa o lugar do próximo projeto: com ela, as duas colunas fecham com três */}
+            <div className="coluna-b"><Projeto p={projetos.ferrari} className="ferrari" /><Projeto p={projetos.ohpe} className="ohpe" />
+              <a className="vaga" {...linkPara('contato')}><span className="frase">O próximo é&nbsp;o&nbsp;seu.</span><b><span className="linha fixa">Começar um projeto</span></b></a></div>
           </div>
         </div>
       </div>
