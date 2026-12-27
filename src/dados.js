@@ -57,7 +57,7 @@ export const passos = [
 // Para o Arthur entrar, falta a foto dele. A cena foi desenhada para uma pessoa e ganha outro desenho com duas.
 export const enzo = {
   nome: 'Enzo Xavier', cargo: 'Software Engineer', foto: '/equipe/enzo.webp',
-  texto: 'Mais de 4 anos de experiência. Trabalho com inteligência artificial, automação de processos, web design e sites.',
+  texto: 'Mais de 4 anos de experiência. Trabalho com inteligência artificial, automação de processos e web design.',
   links: [
     { nome: 'LinkedIn', href: 'https://linkedin.com/in/enzoxavierrr' },
     { nome: 'GitHub', href: 'https://github.com/Enzoxavierrr' },
