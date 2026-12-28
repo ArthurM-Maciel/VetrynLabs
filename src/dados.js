@@ -5,7 +5,7 @@ export const contatos = [
   { nome: 'WhatsApp', href: whatsapp() },
   { nome: 'vetrynlabs@gmail.com', href: 'mailto:vetrynlabs@gmail.com' },
   { nome: 'Instagram', href: 'https://instagram.com/vetrynlabs' },
-  { nome: 'LinkedIn', href: 'https://www.linkedin.com/in/vetryn-labs-944a52395/' },
+  { nome: 'LinkedIn', href: 'https://www.linkedin.com/in/vetrynlabs/' },
   { nome: 'GitHub', href: 'https://github.com/Vetryn-Labs' },
 ];
 
@@ -63,6 +63,7 @@ export const pessoas = [{
   texto: 'Cuido da segurança e da automação. O que a gente entrega precisa funcionar sozinho e continuar protegido.',
   links: [
     { nome: 'LinkedIn', href: 'https://www.linkedin.com/in/arthurmmaciel/' },
+    { nome: 'GitHub', href: 'https://github.com/ArthurM-Maciel' },
   ],
 }, {
   id: 'enzo', nome: 'Enzo Xavier', cargo: 'CTO e desenvolvedor', foto: '/equipe/enzo.webp', w: 898, h: 1078, meio: 0.6,
@@ -71,6 +72,5 @@ export const pessoas = [{
   links: [
     { nome: 'LinkedIn', href: 'https://linkedin.com/in/enzoxavierrr' },
     { nome: 'GitHub', href: 'https://github.com/Enzoxavierrr' },
-    { nome: 'Portfólio', href: 'https://enzoxavierrr.com.br' },
   ],
 }];
