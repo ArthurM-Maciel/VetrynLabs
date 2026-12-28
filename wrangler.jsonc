@@ -1,0 +1,15 @@
+{
+  // Site estático no Cloudflare Workers. O único código no servidor é o dos vídeos.
+  "name": "vetrynlabs",
+  "main": "servidor/video.js",
+  "compatibility_date": "2026-12-28",
+  "workers_dev": true,
+  "routes": [{ "pattern": "vetrynlabs.com.br", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Página única, sem rotas: endereço inexistente devolve a 404.html.
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/portfolio/*.mp4"]
+  }
+}

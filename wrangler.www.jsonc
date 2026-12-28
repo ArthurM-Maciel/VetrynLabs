@@ -1,0 +1,9 @@
+{
+  // Redireciona o www. Separado do site para o tráfego dele continuar só estático.
+  // Publicar, se um dia mudar: npx wrangler deploy -c wrangler.www.jsonc
+  "name": "vetrynlabs-www",
+  "main": "servidor/www.js",
+  "compatibility_date": "2026-12-28",
+  "workers_dev": false,
+  "routes": [{ "pattern": "www.vetrynlabs.com.br", "custom_domain": true }]
+}
