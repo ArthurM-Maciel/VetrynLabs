@@ -24,7 +24,7 @@ export default function Servicos({ pede }) {
         <div className="miolo">
           <div className="servicos-topo">
             <h2 className="frase" id="t-servicos">O que a gente faz</h2>
-            <p>Três são o nosso foco. As outras três completam o projeto.</p>
+            <p>Para quem quer ser visto e para quem já tem uma equipe grande para cuidar.</p>
           </div>
           <div className="cartas">
             {servicos.map((s, i) => (

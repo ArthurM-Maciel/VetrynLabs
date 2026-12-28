@@ -49,11 +49,11 @@ export default function NaoClique() {
           </Troca>
 
           <Troca qual={n} className="nao-direita">
-            <p className="frase">Duvido você não&nbsp;clicar.</p>
+            <p className="frase">Parece de&nbsp;verdade.</p>
             <ul>{sinais.map(([nome, texto], i) => <li key={nome} style={{ '--i': i }}><p className="sub">{nome}</p><p>{texto}</p></li>)}</ul>
           </Troca>
 
-          <Troca qual={n} className="sub nao-fecho"><p>O clique errado entrega a senha da empresa.</p><p>A Vetryn simula o golpe, mostra quem clicou e treina a equipe.</p></Troca>
+          <Troca qual={n} className="sub nao-fecho"><p>O clique errado entrega a senha da empresa.</p><p>A gente treina a sua equipe para perceber a tempo.</p></Troca>
         </div>
       </div>
       <Aviso apertou={apertou} texto={caiu ? 'Era golpe. Em testes, o tempo mediano até o clique é de 21 segundos. Os sinais: um S a mais no endereço, pressa e pedido de senha.' : 'O e-mail falso voltou.'} />

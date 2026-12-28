@@ -13,7 +13,7 @@ export default function SuaVez({ pedido, pede }) {
     <section className="cena vez" id="contato" ref={cena} tabIndex={-1} data-barra="#0b3b25" aria-labelledby="t-vez">
       <div className="palco"><div className="miolo">
         <h2><span className="sr" id="t-vez">Sua vez</span><Cartaz sobe r={2.534} esp={.07} palavras={[{ t: 'SUA', c: .7645 }, { t: 'VEZ', c: .7645 }]} /></h2>
-        <div className="vez-guia"><p className="sub" id="vez-como">Escolha uma tecla e aperte Enter.</p><p className="so-pc">A mensagem já vai pronta para o nosso WhatsApp.</p></div>
+        <div className="vez-guia"><p className="sub" id="vez-como">Escolha uma tecla e a mensagem se escreve.</p><p className="so-pc">Aperte Enter e ela vai para o nosso WhatsApp.</p></div>
         <fieldset className="teclado" aria-describedby="vez-como">
           <legend className="sr">O que você quer?</legend>
           {pedidos.map((x) => (

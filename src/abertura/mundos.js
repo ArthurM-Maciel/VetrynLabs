@@ -4,7 +4,7 @@ export const mundos = [
   {
     nome: 'inicio', palavra: 'UM CLIQUE', silabas: ['UM', 'CLI', 'QUE'], frase: 'Um clique',
     fundo: '#e4ebe1', tinta: '#07170e', logo: ['#0c8f4c', '#07170e'], tecla: { corpo: '#10a35a', letra: '#f2f7ef' },
-    esquerda: 'Landing pages, automação e teste de phishing.',
+    esquerda: 'IA, automação e segurança para a sua empresa.',
     direita: 'Aperte e veja o que cabe em um clique.',
   },
   {
@@ -17,7 +17,7 @@ export const mundos = [
     nome: 'entrega', palavra: 'ENTREGA', silabas: ['EN', 'TRE', 'GA'], frase: 'Um clique entrega',
     fundo: '#ffc21f', tinta: '#171003', logo: ['#171003', '#171003'], tecla: { corpo: '#1d1a14', letra: '#ffc21f' },
     esquerda: 'O clique errado entrega a senha da empresa.',
-    direita: 'Ele vem em 21 segundos. A gente treina a sua equipe.',
+    direita: 'Ele vem em 21 segundos. A gente prepara a sua equipe.',
     fonte: { texto: 'Mediana em testes, Verizon 2024', href: 'https://www.verizon.com/business/resources/reports/dbir/2024/incident-classification-patterns-intro/social-engineering/' },
   },
   {
