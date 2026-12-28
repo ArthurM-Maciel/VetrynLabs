@@ -1,4 +1,5 @@
-# Um PR por mês com tudo junto, contra a dev, que é a branch padrão. Correção de segurança vem à parte.
+# Um PR por mês com tudo junto, contra a dev, que é a branch padrão. Correção de segurança vem
+# à parte, também agrupada.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -7,6 +8,7 @@ updates:
     cooldown: { default-days: 7 }
     groups:
       npm: { patterns: ["*"], update-types: [minor, patch] }
+      seguranca: { applies-to: security-updates, patterns: ["*"] }
     ignore:
       - { dependency-name: "*", update-types: ["version-update:semver-major"] }
   - package-ecosystem: github-actions
