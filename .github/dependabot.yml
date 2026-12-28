@@ -11,6 +11,8 @@ updates:
       seguranca: { applies-to: security-updates, patterns: ["*"] }
     ignore:
       - { dependency-name: "*", update-types: ["version-update:semver-major"] }
+      # Desenha a tecla da abertura, e versão nova muda a cor. Atualizar na mão, comparando imagens.
+      - { dependency-name: three }
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }

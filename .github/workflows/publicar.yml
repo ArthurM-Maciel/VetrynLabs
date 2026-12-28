@@ -7,7 +7,6 @@ on:
     branches: [principal]
     paths:
       - "src/**"
-      - "!src/components/**"
       - "public/**"
       - "servidor/video.js"
       - "index.html"
