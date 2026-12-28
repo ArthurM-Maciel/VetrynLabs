@@ -12,62 +12,62 @@ export const contatos = [
 // As iniciais formam VETRYN, nesta ordem. `pedido` é a tecla que já vem escolhida na última cena.
 export const servicos = [
   {
-    letra: 'V', de: 'de venda', nome: 'Landing pages', pedido: 'landing', chama: 'Quero uma landing page',
-    texto: 'Uma página com um objetivo só: fazer o cliente chamar você.',
+    letra: 'V', de: 'de venda', nome: 'Sites e páginas', pedido: 'landing', chama: 'Quero um site',
+    texto: 'A sua empresa mostra o valor que tem, e o cliente chama você.',
     itens: ['Texto e desenho feitos para o seu negócio', 'Abre rápido, também no celular', 'Botão direto para o WhatsApp'],
   },
   {
-    letra: 'E', de: 'de equipe', nome: 'Automação de processos', pedido: 'automacao', chama: 'Quero automatizar',
-    texto: 'O trabalho repetido passa a acontecer sozinho.',
-    itens: ['Entrada e saída de funcionários', 'Avisos, planilhas e relatórios', 'Inteligência artificial para ler e organizar'],
+    letra: 'E', de: 'de eficiência', nome: 'Automação com IA', pedido: 'automacao', chama: 'Quero automatizar',
+    texto: 'O trabalho repetido anda sozinho, e a equipe cuida do que importa.',
+    itens: ['Inteligência artificial para ler e organizar', 'Entrada e saída de funcionários', 'Avisos, planilhas e relatórios'],
   },
   {
-    letra: 'T', de: 'de teste', nome: 'Teste de phishing', pedido: 'phishing', chama: 'Quero testar a equipe',
-    texto: 'Um golpe de mentira, combinado com você, mostra quem clicaria.',
-    itens: ['E-mail falso, combinado e controlado', 'Relatório de quem clicou e quem avisou', 'Treinamento para a equipe'],
+    letra: 'T', de: 'de treinamento', nome: 'Segurança para equipes', pedido: 'seguranca', chama: 'Quero proteger a equipe',
+    texto: 'A sua equipe aprende a reconhecer um golpe antes que chegue um de verdade.',
+    itens: ['Simulação segura, combinada com você', 'Treinamento com exemplos do dia a dia', 'Relatório do que melhorar, sem expor ninguém'],
   },
   { letra: 'R', de: 'de rotina', nome: 'Sistemas web', pedido: 'sistema', chama: 'Quero um sistema', texto: 'Cadastro, agenda, painel e relatório no mesmo lugar, do jeito que a sua empresa trabalha.' },
-  { letra: 'Y', de: 'de layout', nome: 'UI e UX', pedido: 'ui', chama: 'Quero um projeto', texto: 'Telas claras e fáceis de usar. Você clica no protótipo antes de existir código.' },
-  { letra: 'N', de: 'de nome', nome: 'Branding', pedido: 'branding', chama: 'Quero uma marca', texto: 'Logo, cores e letra, com um motivo para cada escolha.' },
+  { letra: 'Y', de: 'de layout', nome: 'Design de telas', pedido: 'ui', chama: 'Quero um projeto', texto: 'Telas claras e fáceis de usar. Você testa antes de a gente construir.' },
+  { letra: 'N', de: 'de nome', nome: 'Marca', pedido: 'branding', chama: 'Quero uma marca', texto: 'Logo, cores e letra, com um motivo para cada escolha.' },
 ];
 
 export const pedidos = [
-  { id: 'landing', tecla: 'Landing page', quero: 'uma landing page' },
-  { id: 'automacao', tecla: 'Automação', quero: 'uma automação' },
-  { id: 'phishing', tecla: 'Phishing', quero: 'um teste de phishing' },
+  { id: 'landing', tecla: 'Site', quero: 'um site' },
+  { id: 'automacao', tecla: 'Automação com IA', quero: 'automatizar com IA' },
+  { id: 'seguranca', tecla: 'Segurança', quero: 'proteger a minha equipe' },
   { id: 'sistema', tecla: 'Sistema web', quero: 'um sistema web' },
-  { id: 'ui', tecla: 'UI e UX', quero: 'um projeto de UI e UX' },
-  { id: 'branding', tecla: 'Branding', quero: 'uma marca nova' },
+  { id: 'ui', tecla: 'Design de telas', quero: 'um design de telas' },
+  { id: 'branding', tecla: 'Marca', quero: 'uma marca nova' },
 ];
 
 export const projetos = {
-  audi: { nome: 'Audi R26', texto: 'Página 3D dividida ao meio por uma linha que você arrasta', href: 'https://audi-page.vercel.app/', foto: '/portfolio/audi', video: true },
-  ferrari: { nome: 'Ferrari 458 Spider', texto: 'Página 3D guiada pela rolagem', href: 'https://enzoxavierrr.github.io/ferrari-page/', foto: '/portfolio/ferrari', video: true },
-  aljoale: { nome: 'Aljoale', texto: 'Site de transportadora de químicos, com um caminhão que se desenha na abertura', href: 'https://aljoale-page.vercel.app/', foto: '/portfolio/aljoale', video: true },
-  gume: { nome: 'Gume', texto: 'Site de barbearia fictícia, com agendamento e a agenda do dono', href: 'https://gume-page.vercel.app/', foto: '/portfolio/gume', video: true },
-  pagbank: { nome: 'PagBank', texto: 'Redesenho do site de um banco digital', href: 'https://enzoxavierrr.com.br/pagbank', foto: '/portfolio/pagbank' },
+  audi: { nome: 'Audi R26', texto: 'Um carro em 3D que mostra o que tem por dentro quando você arrasta', href: 'https://audi-page.vercel.app/', foto: '/portfolio/audi', video: true },
+  ferrari: { nome: 'Ferrari 458 Spider', texto: 'O carro em 3D se apresenta conforme você rola', href: 'https://enzoxavierrr.github.io/ferrari-page/', foto: '/portfolio/ferrari', video: true },
+  aljoale: { nome: 'Aljoale', texto: 'Site que apresenta uma transportadora de químicos e o que ela faz', href: 'https://aljoale-page.vercel.app/', foto: '/portfolio/aljoale', video: true },
+  gume: { nome: 'Gume', texto: 'Site de barbearia com agendamento e a agenda do dono', href: 'https://gume-page.vercel.app/', foto: '/portfolio/gume', video: true },
+  pagbank: { nome: 'PagBank', texto: 'A nossa versão do site de um banco digital', href: 'https://enzoxavierrr.com.br/pagbank', foto: '/portfolio/pagbank' },
   ohpe: { nome: 'Ohpe', texto: 'Quadro de tarefas que sincroniza na nuvem', href: 'https://ohpe.vercel.app/', foto: '/portfolio/ohpe' },
 };
 
 export const passos = [
-  { nome: 'Conversa', texto: 'Você conta o problema. A gente pergunta antes de propor.' },
-  { nome: 'Desenho', texto: 'Você clica no protótipo e aprova antes de existir código.' },
-  { nome: 'Código', texto: 'A gente constrói o que você aprovou.' },
-  { nome: 'No ar', texto: 'O site ou sistema entra no ar, e a gente acompanha.' },
+  { nome: 'Conversa', texto: 'Você fala direto com quem faz. A gente pergunta antes de propor.' },
+  { nome: 'Desenho', texto: 'Você vê, testa e aprova antes de a gente construir.' },
+  { nome: 'Construção', texto: 'A gente constrói o que você aprovou.' },
+  { nome: 'No ar', texto: 'O projeto começa a funcionar, e a gente acompanha.' },
 ];
 
 // na ordem da tela: o Arthur à esquerda e o Enzo à direita. `meio` é onde a pessoa fica na largura da tela
 export const pessoas = [{
-  id: 'arthur', nome: 'Arthur Maciel', cargo: 'SecOps', foto: '/equipe/arthur.webp', w: 922, h: 956, meio: 0.4,
+  id: 'arthur', nome: 'Arthur Maciel', cargo: 'CEO e DevSecOps', foto: '/equipe/arthur.webp', w: 922, h: 956, meio: 0.4,
   alt: 'Avatar de Arthur fazendo um hang loose, de óculos escuros e camisa preta',
-  texto: 'Mais de 2 anos de experiência em segurança da informação. Vim do desenvolvimento full stack e também trabalho com inteligência artificial, agentes e web design.',
+  texto: 'Cuido da segurança e da automação. O que a gente entrega precisa funcionar sozinho e continuar protegido.',
   links: [
     { nome: 'LinkedIn', href: 'https://www.linkedin.com/in/arthurmmaciel/' },
   ],
 }, {
-  id: 'enzo', nome: 'Enzo Xavier', cargo: 'Software Engineer', foto: '/equipe/enzo.webp', w: 898, h: 1078, meio: 0.6,
+  id: 'enzo', nome: 'Enzo Xavier', cargo: 'CTO e desenvolvedor', foto: '/equipe/enzo.webp', w: 898, h: 1078, meio: 0.6,
   alt: 'Avatar de Enzo acenando, de óculos e moletom preto',
-  texto: 'Mais de 4 anos de experiência. Trabalho com inteligência artificial, automação de processos e web design.',
+  texto: 'Cuido do design e do código. Transformo a sua ideia em um site ou sistema rápido e fácil de usar.',
   links: [
     { nome: 'LinkedIn', href: 'https://linkedin.com/in/enzoxavierrr' },
     { nome: 'GitHub', href: 'https://github.com/Enzoxavierrr' },

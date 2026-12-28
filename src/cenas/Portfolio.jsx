@@ -43,7 +43,7 @@ export default function Portfolio() {
         <div className="miolo">
           <div className="portfolio-topo">
             <h2><span className="sr" id="t-portfolio">Portfólio</span><Cartaz sobe r={3.551} palavras={[{ t: 'PORTFÓLIO', c: .2816 }]} /></h2>
-            <p className="ressalva">Projetos próprios e de estudo. As marcas citadas pertencem aos seus donos.</p>
+            <p className="ressalva">Algumas das coisas que já fizemos. As marcas citadas pertencem aos seus donos.</p>
           </div>
           <div className="projetos" ref={lista}>
             <div className="coluna-a"><Projeto p={projetos.audi} className="audi" /><Projeto p={projetos.aljoale} className="aljoale" /><Projeto p={projetos.pagbank} className="pagbank" /></div>

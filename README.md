@@ -5,7 +5,7 @@
 
 # Vetryn Labs
 
-Tecnologia que cabe em um clique. A Vetryn Labs é uma software house que cria landing pages, automatiza processos e treina equipes contra phishing.
+Tecnologia que cabe em um clique. A Vetryn Labs é uma software house que cria sites, automatiza processos com inteligência artificial e prepara equipes contra golpes. Atende do pequeno negócio que quer ser visto à empresa grande que precisa organizar processos e treinar gente.
 
 Este repositório guarda o site da empresa e os arquivos da marca.
 
@@ -20,7 +20,7 @@ Quase tudo em uma empresa passa por um clique. Ele pode contratar, vender e poup
 A Vetryn cuida dos dois lados:
 
 - **O clique certo** precisa ser fácil. É a página que leva o cliente até o WhatsApp e a automação que resolve sozinha o trabalho repetido.
-- **O clique errado** precisa ser reconhecido a tempo. É o teste de phishing, que mostra onde a equipe cairia antes que um golpe de verdade apareça.
+- **O clique errado** precisa ser reconhecido a tempo. É o treinamento de segurança, que prepara a equipe antes que um golpe de verdade apareça.
 
 ## O que a gente faz
 
@@ -28,31 +28,31 @@ Três serviços são o nosso foco:
 
 | Serviço | O que entrega |
 | --- | --- |
-| **Landing pages** | Uma página com um objetivo só: fazer o cliente chamar você. Texto e desenho feitos para o negócio, abertura rápida e botão direto para o WhatsApp. |
-| **Automação de processos** | O trabalho repetido passa a acontecer sozinho: entrada e saída de funcionários, avisos, planilhas, relatórios e inteligência artificial para ler e organizar. |
-| **Teste de phishing** | Um golpe de mentira, combinado com a empresa. Depois vêm o relatório de quem clicou e de quem avisou e o treinamento da equipe. |
+| **Sites e páginas** | A empresa mostra o valor que tem, e o cliente chama. Texto e desenho feitos para o negócio, abertura rápida e botão direto para o WhatsApp. |
+| **Automação com IA** | O trabalho repetido passa a acontecer sozinho: entrada e saída de funcionários, avisos, planilhas, relatórios e inteligência artificial para ler e organizar. |
+| **Segurança para equipes** | Simulação de golpe combinada com a empresa, treinamento com exemplos do dia a dia e relatório do que melhorar, sem expor ninguém. |
 
 Outros três completam o projeto:
 
 | Serviço | O que entrega |
 | --- | --- |
 | **Sistemas web** | Cadastro, agenda, painel e relatório no mesmo lugar, do jeito que a empresa trabalha. |
-| **UI e UX** | Telas claras e fáceis de usar, com protótipo para clicar antes de existir código. |
-| **Branding** | Logo, cores e letra, com um motivo para cada escolha. |
+| **Design de telas** | Telas claras e fáceis de usar, com protótipo para clicar antes de existir código. |
+| **Marca** | Logo, cores e letra, com um motivo para cada escolha. |
 
 ## O que a gente não faz
 
 - **Sistema pronto de locação ou de agendamento.** O que a gente constrói é feito para a empresa que pediu.
-- **Teste de phishing sem combinar.** A empresa sabe e autoriza antes. O objetivo é treinar, não expor ninguém.
+- **Simulação de golpe sem combinar.** A empresa sabe e autoriza antes. O objetivo é treinar, não expor ninguém.
 - **Código antes da aprovação.** Primeiro a pessoa vê, clica e aprova o desenho.
 - **Enfeite sem motivo.** Cor, letra e movimento precisam ajudar alguém a entender ou a agir.
 
 ## Como a gente trabalha
 
-1. **Conversa.** Você conta o problema, e a gente pergunta antes de propor.
-2. **Desenho.** Você clica no protótipo e aprova antes de existir código.
-3. **Código.** A gente constrói o que você aprovou.
-4. **No ar.** O site ou sistema entra no ar, e a gente acompanha.
+1. **Conversa.** Você fala direto com quem faz, e a gente pergunta antes de propor.
+2. **Desenho.** Você vê, testa e aprova antes de a gente construir.
+3. **Construção.** A gente constrói o que você aprovou.
+4. **No ar.** O projeto começa a funcionar, e a gente acompanha.
 
 ## Tecnologias
 
