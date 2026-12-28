@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 
 .wrangler
+
+test-results
+playwright-report

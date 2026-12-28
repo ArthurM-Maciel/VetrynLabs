@@ -1,0 +1,19 @@
+# Um PR por mês com tudo junto, contra a dev. Correção de segurança vem à parte.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: dev
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
+    groups:
+      npm: { patterns: ["*"], update-types: [minor, patch] }
+    ignore:
+      - { dependency-name: "*", update-types: ["version-update:semver-major"] }
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: dev
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
+    groups:
+      actions: { patterns: ["*"] }

@@ -98,12 +98,12 @@ O site respeita a opção de reduzir movimento do sistema, funciona pelo teclado
 
 ## Como rodar
 
-Precisa do Node.js 18 ou mais novo.
+Precisa do Node.js 22.12 ou mais novo.
 
 ```bash
 git clone https://github.com/ArthurM-Maciel/VetrynLabs.git
 cd VetrynLabs
-npm install
+npm ci
 npm run dev
 ```
 
@@ -112,6 +112,9 @@ npm run dev
 | `npm run dev` | Abre o site em `http://localhost:5173` e atualiza a cada mudança. |
 | `npm run build` | Gera a versão final na pasta `dist/`. |
 | `npm run preview` | Mostra a versão final no computador. |
+| `npm run verificar` | Roda os mesmos testes do CI. |
+
+Como o trabalho vira publicação: [GUIA_DEPLOY.md](GUIA_DEPLOY.md).
 
 Textos, links, serviços e projetos ficam em `src/dados.js`. Os logos, em `marca/`.
 

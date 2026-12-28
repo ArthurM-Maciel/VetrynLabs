@@ -1,0 +1,45 @@
+import { expect, test } from '@playwright/test'
+
+test('a página abre, percorre todas as cenas e não quebra nada', async ({ page, baseURL }) => {
+  const problemas = []
+  page.on('pageerror', (e) => problemas.push(`erro de script: ${e.message}`))
+  page.on('response', (r) => { if (r.status() >= 400 && r.url().startsWith(baseURL)) problemas.push(`${r.status()} ${r.url()}`) })
+
+  await page.goto('/')
+  await expect(page).toHaveTitle('Vetryn Labs')
+  await expect(page.locator('#carga')).toHaveCount(0, { timeout: 20_000 })
+
+  for (const cena of ['servicos', 'portfolio', 'quem-somos', 'contato']) {
+    await page.locator(`#${cena}`).evaluate((el) => el.scrollIntoView({ behavior: 'instant' }))
+    await expect(page.locator(`#${cena}`)).toBeInViewport()
+  }
+  const fotos = page.locator('#portfolio img')
+  expect(await fotos.count()).toBeGreaterThan(0)
+  for (const foto of await fotos.all()) {
+    await foto.scrollIntoViewIfNeeded()
+    await expect.poll(() => foto.evaluate((i) => i.complete && i.naturalWidth > 0)).toBe(true)
+  }
+  expect(problemas).toEqual([])
+})
+
+test('o WhatsApp está ao alcance', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('#root a[href^="https://wa.me/"]').first()).toBeAttached()
+})
+
+test('cabeçalhos, 404 e vídeo saem como em produção', async ({ request }) => {
+  const inicio = await request.get('/')
+  expect(inicio.headers()['x-content-type-options']).toBe('nosniff')
+  expect(inicio.headers()['cache-control']).toContain('max-age=0')
+
+  const script = (await inicio.text()).match(/\/assets\/[^"]+\.js/)[0]
+  expect((await request.get(script)).headers()['cache-control']).toContain('immutable')
+
+  const perdida = await request.get('/nao-existe')
+  expect(perdida.status()).toBe(404)
+  expect(await perdida.text()).toContain('Página não encontrada')
+
+  const video = await request.get('/portfolio/audi.mp4', { headers: { Range: 'bytes=0-1' } })
+  expect(video.status()).toBe(206)
+  expect((await video.body()).length).toBe(2)
+})
