@@ -4,8 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  // src/components é do site antigo e não entra no build.
-  globalIgnores(['dist', '.wrangler', 'src/components', 'test-results', 'playwright-report']),
+  globalIgnores(['dist', '.wrangler', 'test-results', 'playwright-report']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
