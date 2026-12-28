@@ -9,7 +9,7 @@ test('a página abre, percorre todas as cenas e não quebra nada', async ({ page
   await expect(page).toHaveTitle('Vetryn Labs')
   await expect(page.locator('#carga')).toHaveCount(0, { timeout: 20_000 })
 
-  for (const cena of ['servicos', 'portfolio', 'quem-somos', 'contato']) {
+  for (const cena of ['servicos', 'portfolio', 'casos', 'quem-somos', 'contato']) {
     await page.locator(`#${cena}`).evaluate((el) => el.scrollIntoView({ behavior: 'instant' }))
     await expect(page.locator(`#${cena}`)).toBeInViewport()
   }
@@ -20,6 +20,17 @@ test('a página abre, percorre todas as cenas e não quebra nada', async ({ page
     await expect.poll(() => foto.evaluate((i) => i.complete && i.naturalWidth > 0)).toBe(true)
   }
   expect(problemas).toEqual([])
+})
+
+test('os casos se revelam com a rolagem', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('#carga')).toHaveCount(0, { timeout: 20_000 })
+  const casos = page.locator('#casos li')
+  await expect(casos).toHaveCount(4)
+  for (const caso of await casos.all()) {
+    await caso.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    await expect(caso.locator('.segredo i:not(.abriu)')).toHaveCount(0)
+  }
 })
 
 test('o WhatsApp está ao alcance', async ({ page }) => {

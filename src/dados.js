@@ -49,6 +49,14 @@ export const projetos = {
   ohpe: { nome: 'Ohpe', texto: 'Quadro de tarefas que sincroniza na nuvem', href: 'https://ohpe.vercel.app/', foto: '/portfolio/ohpe' },
 };
 
+// sistemas fechados: a gente conta o que resolveu, sem nome de cliente, tela nem dado
+export const casos = [
+  { setor: 'Segurança pública', nome: 'Da planilha ao painel', antes: 'As informações de todas as unidades ficavam em planilhas de Excel.', agora: 'A chefia acompanha viaturas, apreensões e ocorrências em um só lugar, no computador ou no celular.' },
+  { setor: 'Ragro, entrega de alimentos', nome: 'Da horta até a porta', antes: 'O pequeno produtor dependia da feira ou da fruteira, e quem queria comida fresca tinha que ir até lá.', agora: 'A pessoa compra de quem planta e recebe em casa, com a entrega planejada.' },
+  { setor: 'Mercado varejista', nome: 'Acesso em um comando', antes: 'Com muita gente entrando e saindo, criar e cortar acessos era uma tarefa sem fim.', agora: 'O RH dá um comando, e o acesso aos sistemas e às instalações é criado ou cortado.' },
+  { setor: 'Equipe de TI', nome: 'Cada coisa com seu dono', antes: 'Eram muitos fones, monitores e computadores, espalhados por muita gente.', agora: 'A TI sabe o que está com quem, com patrimônio e termo de responsabilidade em dia.' },
+];
+
 export const passos = [
   { nome: 'Conversa', texto: 'Você fala direto com quem faz. A gente pergunta antes de propor.' },
   { nome: 'Desenho', texto: 'Você vê, testa e aprova antes de a gente construir.' },
