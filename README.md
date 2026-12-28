@@ -124,6 +124,7 @@ Textos, links, serviços e projetos ficam em `src/dados.js`. Os logos, em `marca
 - O tempo de 21 segundos é a mediana até o clique em testes de phishing, segundo o [relatório da Verizon de 2024](https://www.verizon.com/business/resources/reports/dbir/2024/incident-classification-patterns-intro/social-engineering/).
 - Os projetos do portfólio são próprios e de estudo. As marcas citadas pertencem aos seus donos.
 
-## Colaborador
+## Quem faz
 
-Feito por [Enzo Xavier](https://github.com/Enzoxavierrr), Software Engineer. [Portfólio](https://enzoxavierrr.com.br) · [LinkedIn](https://linkedin.com/in/enzoxavierrr)
+- **Arthur Maciel**, segurança e nuvem. [GitHub](https://github.com/ArthurM-Maciel) · [LinkedIn](https://www.linkedin.com/in/arthurmmaciel/)
+- **Enzo Xavier**, design e desenvolvimento. [GitHub](https://github.com/Enzoxavierrr) · [LinkedIn](https://linkedin.com/in/enzoxavierrr)

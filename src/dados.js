@@ -58,17 +58,17 @@ export const passos = [
 
 // na ordem da tela: o Arthur à esquerda e o Enzo à direita. `meio` é onde a pessoa fica na largura da tela
 export const pessoas = [{
-  id: 'arthur', nome: 'Arthur Maciel', cargo: 'CEO e DevSecOps', foto: '/equipe/arthur.webp', w: 922, h: 956, meio: 0.4,
+  id: 'arthur', nome: 'Arthur Maciel', cargo: 'Segurança e nuvem', foto: '/equipe/arthur.webp', w: 922, h: 956, meio: 0.4,
   alt: 'Avatar de Arthur fazendo um hang loose, de óculos escuros e camisa preta',
-  texto: 'Cuido da segurança e da automação. O que a gente entrega precisa funcionar sozinho e continuar protegido.',
+  texto: 'Cuido da base que ninguém vê: a proteção dos dados e a estrutura que mantém tudo no ar.',
   links: [
     { nome: 'LinkedIn', href: 'https://www.linkedin.com/in/arthurmmaciel/' },
     { nome: 'GitHub', href: 'https://github.com/ArthurM-Maciel' },
   ],
 }, {
-  id: 'enzo', nome: 'Enzo Xavier', cargo: 'CTO e desenvolvedor', foto: '/equipe/enzo.webp', w: 898, h: 1078, meio: 0.6,
+  id: 'enzo', nome: 'Enzo Xavier', cargo: 'Design e desenvolvimento', foto: '/equipe/enzo.webp', w: 898, h: 1078, meio: 0.6,
   alt: 'Avatar de Enzo acenando, de óculos e moletom preto',
-  texto: 'Cuido do design e do código. Transformo a sua ideia em um site ou sistema rápido e fácil de usar.',
+  texto: 'Cuido do que você vê e usa. Transformo a sua ideia em um site ou sistema rápido e fácil de usar.',
   links: [
     { nome: 'LinkedIn', href: 'https://linkedin.com/in/enzoxavierrr' },
     { nome: 'GitHub', href: 'https://github.com/Enzoxavierrr' },
