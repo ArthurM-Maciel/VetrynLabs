@@ -17,7 +17,7 @@ export default function Abertura() {
 
   return (
     <header className="abertura" ref={palco} id="topo" tabIndex={-1} data-mundo="inicio" data-barra={mundos[0].fundo}>
-      <h1 className="sr">Vetryn Labs: landing pages, automação e teste de phishing, a um clique</h1>
+      <h1 className="sr">Vetryn Labs: sites, automação com IA e segurança para empresas, a um clique</h1>
       <div className="camadas" aria-hidden="true">
         {mundos.map((m) => (
           <div className="camada" key={m.nome}>
