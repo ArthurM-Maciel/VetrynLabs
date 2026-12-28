@@ -1,0 +1,70 @@
+# Publica na Cloudflare quando a dev é promovida para a principal, e só se algo que
+# muda o site entrou. Documentação, testes, marca/ e workflows não publicam.
+name: Publicar
+
+on:
+  push:
+    branches: [principal]
+    paths:
+      - "src/**"
+      - "!src/components/**"
+      - "public/**"
+      - "servidor/video.js"
+      - "index.html"
+      - "wrangler.jsonc"
+      - "package-lock.json"
+      - "vite.config.js"
+      - "postcss.config.js"
+      - "tailwind.config.js"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Uma publicação por vez, sem cortar a que está no meio.
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  testes:
+    uses: ./.github/workflows/testes.yml
+
+  cloudflare:
+    name: Cloudflare
+    needs: testes
+    if: github.ref == 'refs/heads/principal'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # O segredo mora neste ambiente, que só a principal acessa.
+    environment:
+      name: producao
+      url: https://vetrynlabs.com.br
+    env:
+      WRANGLER_SEND_METRICS: "false"
+      CLOUDFLARE_ACCOUNT_ID: f1afc6df8dbe090bd130b75c3da238f7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+      - name: Publicar
+        id: publicar
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx wrangler deploy --message "$GITHUB_SHA"
+      - name: Conferir no ar
+        run: node scripts/confere-publicacao.js https://vetrynlabs.com.br
+      - name: Voltar à versão anterior
+        if: ${{ failure() && steps.publicar.outcome == 'success' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx wrangler rollback --yes --message "conferencia falhou em $GITHUB_SHA"

@@ -1,0 +1,45 @@
+# O que prova que o site funciona. Chamado pelo CI, em todo PR, e pela publicação.
+name: Testes
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    name: lint, testes, build e navegador
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:site
+      - name: Guardar o rastro da falha
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rastro
+          path: test-results
+          if-no-files-found: ignore
+          retention-days: 7
+      # A publicação usa estes mesmos arquivos: o que foi testado é o que vai ao ar.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist
+          if-no-files-found: error
+          retention-days: 7

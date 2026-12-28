@@ -1,0 +1,94 @@
+# Portões de todo PR. O merge só libera com o job "portoes" verde (regras do repositório).
+name: CI
+
+on:
+  pull_request:
+    branches: [dev, principal]
+  schedule:
+    # Segunda, 9h em Brasília: falha nova em dependência aparece mesmo sem PR.
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    uses: ./.github/workflows/testes.yml
+
+  seguranca:
+    name: segredos, workflows e dependências
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITLEAKS: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+      ACTIONLINT: 1.7.12
+      ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+      ZIZMOR: 1.33.1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Baixar as ferramentas e conferir o hash
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -sSfL -o gitleaks.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS}/gitleaks_${GITLEAKS}_linux_x64.tar.gz"
+          curl -sSfL -o actionlint.tgz "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT}/actionlint_${ACTIONLINT}_linux_amd64.tar.gz"
+          printf '%s  gitleaks.tgz\n%s  actionlint.tgz\n' "$GITLEAKS_SHA256" "$ACTIONLINT_SHA256" | sha256sum -c -
+          tar -xzf gitleaks.tgz gitleaks
+          tar -xzf actionlint.tgz actionlint
+      - name: Segredo em qualquer commit
+        run: '"$RUNNER_TEMP/gitleaks" git --redact --no-banner .'
+      - name: Workflows válidos
+        if: ${{ !cancelled() }}
+        run: '"$RUNNER_TEMP/actionlint"'
+      - name: Workflows seguros
+        if: ${{ !cancelled() }}
+        run: pipx run "zizmor==${ZIZMOR}" --offline --min-severity medium .github/workflows
+      # No PR, barra só o que ele acrescenta; falha antiga não trava trabalho alheio.
+      - name: Dependência nova com falha conhecida
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+      - name: Dependência atual com falha conhecida
+        if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+        run: npm audit --audit-level=high
+
+  promocao:
+    name: principal só recebe a dev
+    if: github.event_name == 'pull_request' && github.base_ref == 'principal'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: A origem é a dev deste repositório
+        env:
+          ORIGEM: ${{ github.event.pull_request.head.repo.full_name }}:${{ github.head_ref }}
+          ESPERADA: ${{ github.repository }}:dev
+        run: |
+          if [ "$ORIGEM" != "$ESPERADA" ]; then
+            echo "::error::Este PR vem de $ORIGEM. Abra contra a dev; a principal só recebe a dev."
+            exit 1
+          fi
+
+  portoes:
+    name: portoes
+    if: always()
+    needs: [testes, seguranca, promocao]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Todos passaram
+        env:
+          FALHOU: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+          TESTES: ${{ needs.testes.result }}
+          SEGURANCA: ${{ needs.seguranca.result }}
+        run: |
+          echo "testes=$TESTES seguranca=$SEGURANCA"
+          [ "$FALHOU" = "false" ] && [ "$TESTES" = "success" ] && [ "$SEGURANCA" = "success" ]
