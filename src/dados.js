@@ -5,7 +5,7 @@ export const contatos = [
   { nome: 'WhatsApp', href: whatsapp() },
   { nome: 'contato@vetrynlabs.com.br', href: 'mailto:contato@vetrynlabs.com.br' },
   { nome: 'Instagram', href: 'https://instagram.com/vetrynlabs' },
-  { nome: 'LinkedIn', href: 'https://www.linkedin.com/in/vetrynlabs/' },
+  { nome: 'LinkedIn', href: 'https://www.linkedin.com/company/vetrynlabs/' },
   { nome: 'GitHub', href: 'https://github.com/Vetryn-Labs' },
 ];
 
