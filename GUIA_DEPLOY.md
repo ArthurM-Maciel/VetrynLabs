@@ -11,6 +11,10 @@ estáticos são gratuitas e sem limite.
 
 Cache e cabeçalhos ficam em `public/_headers`, lido pelas duas.
 
+Os `.mp4` de `/portfolio` passam por `servidor/video.js`, que responde pedidos parciais (`206`). Sem isso
+o Safari pode não tocar os vídeos. São as únicas requisições que contam no limite diário do plano Free do
+Workers; vídeo novo deve ficar nessa mesma pasta.
+
 ## Publicar na Cloudflare
 
 ```bash
