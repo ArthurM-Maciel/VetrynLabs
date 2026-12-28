@@ -44,6 +44,7 @@ export const projetos = {
   audi: { nome: 'Audi R26', texto: 'Página 3D dividida ao meio por uma linha que você arrasta', href: 'https://audi-page.vercel.app/', foto: '/portfolio/audi', video: true },
   ferrari: { nome: 'Ferrari 458 Spider', texto: 'Página 3D guiada pela rolagem', href: 'https://enzoxavierrr.github.io/ferrari-page/', foto: '/portfolio/ferrari', video: true },
   aljoale: { nome: 'Aljoale', texto: 'Site de transportadora de químicos, com um caminhão que se desenha na abertura', href: 'https://aljoale-page.vercel.app/', foto: '/portfolio/aljoale', video: true },
+  gume: { nome: 'Gume', texto: 'Site de barbearia fictícia, com agendamento e a agenda do dono', href: 'https://gume-page.vercel.app/', foto: '/portfolio/gume', video: true },
   pagbank: { nome: 'PagBank', texto: 'Redesenho do site de um banco digital', href: 'https://enzoxavierrr.com.br/pagbank', foto: '/portfolio/pagbank' },
   ohpe: { nome: 'Ohpe', texto: 'Quadro de tarefas que sincroniza na nuvem', href: 'https://ohpe.vercel.app/', foto: '/portfolio/ohpe' },
 };
