@@ -4,6 +4,7 @@
   "main": "servidor/video.js",
   "compatibility_date": "2026-12-28",
   "workers_dev": true,
+  "routes": [{ "pattern": "vetrynlabs.com.br", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
