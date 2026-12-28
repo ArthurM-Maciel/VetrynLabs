@@ -20,7 +20,7 @@ export function ligaAbertura(palco) {
   /* ---------- medidas ---------- */
   const regua = document.createElement('canvas').getContext('2d');
   function mede() {
-    W = palco.clientWidth; H = palco.clientHeight; const css = getComputedStyle(palco), caixa = quadroDaTecla.getBoundingClientRect(), fora = palco.getBoundingClientRect();
+    W = palco.clientWidth; H = palco.clientHeight; const caixa = quadroDaTecla.getBoundingClientRect(), fora = palco.getBoundingClientRect();
     K = quadroDaTecla.offsetWidth / VISTA; cx = caixa.left - fora.left + caixa.width / 2; cy = caixa.top - fora.top + caixa.height / 2 + PE_DA_TECLA * K;
     const sonda = document.createElement('i'); sonda.style.cssText = 'position:absolute;visibility:hidden;width:var(--m);height:var(--pe)'; palco.append(sonda); const m = sonda.offsetWidth, pe = sonda.offsetHeight; sonda.remove();
     regua.font = "900 100px 'Sofia Cartaz'"; const f = regua.measureText('H'), cap = f.actualBoundingBoxAscent, linha = emPe.matches ? 76.5 : 100, quantas = (c) => (emPe.matches ? c.el.querySelectorAll('.silaba').length : 1), base = linha / 2 + (f.fontBoundingBoxAscent - f.fontBoundingBoxDescent) / 2, teto = palco.querySelector('.topo').offsetHeight;
