@@ -47,9 +47,9 @@ export default function Portfolio() {
           </div>
           <div className="projetos" ref={lista}>
             <div className="coluna-a"><Projeto p={projetos.audi} className="audi" /><Projeto p={projetos.aljoale} className="aljoale" /><Projeto p={projetos.pagbank} className="pagbank" /></div>
-            {/* a vaga ocupa o lugar do próximo projeto: com ela, as duas colunas fecham com três */}
-            <div className="coluna-b"><Projeto p={projetos.ferrari} className="ferrari" /><Projeto p={projetos.ohpe} className="ohpe" />
-              <a className="vaga" {...linkPara('contato')}><span className="frase">O próximo é&nbsp;o&nbsp;seu.</span><b><span className="linha fixa">Começar um projeto</span></b></a></div>
+            <div className="coluna-b"><Projeto p={projetos.ferrari} className="ferrari" /><Projeto p={projetos.gume} className="gume" /><Projeto p={projetos.ohpe} className="ohpe" /></div>
+            {/* a vaga do próximo projeto fecha a lista, na largura das duas colunas */}
+            <a className="vaga" {...linkPara('contato')}><span className="frase">O próximo é&nbsp;o&nbsp;seu.</span><b><span className="linha fixa">Começar um projeto</span></b></a>
           </div>
         </div>
       </div>
