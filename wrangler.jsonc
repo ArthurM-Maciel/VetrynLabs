@@ -1,0 +1,11 @@
+{
+  // Site estático no Cloudflare Workers: só arquivos, sem código no servidor.
+  "name": "vetrynlabs",
+  "compatibility_date": "2026-12-28",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    // Página única, sem rotas: endereço inexistente devolve a 404.html.
+    "not_found_handling": "404-page"
+  }
+}

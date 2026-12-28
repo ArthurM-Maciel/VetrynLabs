@@ -10,36 +10,4 @@
 # Página única, sem rotas: não há redirect de SPA de propósito. Com ele, um
 # arquivo inexistente em /assets voltaria como HTML e ficaria em cache por um ano.
 
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Content-Type-Options = "nosniff"
-    X-Frame-Options = "SAMEORIGIN"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-
-# O Vite põe hash no nome: conteúdo novo é sempre arquivo novo.
-[[headers]]
-  for = "/assets/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-
-# Sem hash no nome: um dia. Ao trocar uma imagem com urgência, mude o nome dela.
-[[headers]]
-  for = "/portfolio/*"
-  [headers.values]
-    Cache-Control = "public, max-age=86400"
-
-[[headers]]
-  for = "/abertura/*"
-  [headers.values]
-    Cache-Control = "public, max-age=86400"
-
-[[headers]]
-  for = "/equipe/*"
-  [headers.values]
-    Cache-Control = "public, max-age=86400"
-
-[[headers]]
-  for = "/cursor/*"
-  [headers.values]
-    Cache-Control = "public, max-age=86400"
+# Cache e cabeçalhos ficam em public/_headers.
