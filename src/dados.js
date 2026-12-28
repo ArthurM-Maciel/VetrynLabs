@@ -55,13 +55,21 @@ export const passos = [
   { nome: 'No ar', texto: 'O site ou sistema entra no ar, e a gente acompanha.' },
 ];
 
-// Para o Arthur entrar, falta a foto dele. A cena foi desenhada para uma pessoa e ganha outro desenho com duas.
-export const enzo = {
-  nome: 'Enzo Xavier', cargo: 'Software Engineer', foto: '/equipe/enzo.webp',
+// na ordem da tela: o Arthur à esquerda e o Enzo à direita. `meio` é onde a pessoa fica na largura da tela
+export const pessoas = [{
+  id: 'arthur', nome: 'Arthur Maciel', cargo: 'SecOps', foto: '/equipe/arthur.webp', w: 922, h: 956, meio: 0.4,
+  alt: 'Avatar de Arthur fazendo um hang loose, de óculos escuros e camisa preta',
+  texto: 'Mais de 2 anos de experiência em segurança da informação. Vim do desenvolvimento full stack e também trabalho com inteligência artificial, agentes e web design.',
+  links: [
+    { nome: 'LinkedIn', href: 'https://www.linkedin.com/in/arthurmmaciel/' },
+  ],
+}, {
+  id: 'enzo', nome: 'Enzo Xavier', cargo: 'Software Engineer', foto: '/equipe/enzo.webp', w: 898, h: 1078, meio: 0.6,
+  alt: 'Avatar de Enzo acenando, de óculos e moletom preto',
   texto: 'Mais de 4 anos de experiência. Trabalho com inteligência artificial, automação de processos e web design.',
   links: [
     { nome: 'LinkedIn', href: 'https://linkedin.com/in/enzoxavierrr' },
     { nome: 'GitHub', href: 'https://github.com/Enzoxavierrr' },
     { nome: 'Portfólio', href: 'https://enzoxavierrr.com.br' },
   ],
-};
+}];
