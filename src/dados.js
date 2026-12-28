@@ -3,9 +3,9 @@ export const whatsapp = (texto) => `https://wa.me/5554984364122${texto ? `?text=
 
 export const contatos = [
   { nome: 'WhatsApp', href: whatsapp() },
-  { nome: 'vetrynlabs@gmail.com', href: 'mailto:vetrynlabs@gmail.com' },
+  { nome: 'contato@vetrynlabs.com.br', href: 'mailto:contato@vetrynlabs.com.br' },
   { nome: 'Instagram', href: 'https://instagram.com/vetrynlabs' },
-  { nome: 'LinkedIn', href: 'https://www.linkedin.com/in/vetrynlabs/' },
+  { nome: 'LinkedIn', href: 'https://www.linkedin.com/company/vetrynlabs/' },
   { nome: 'GitHub', href: 'https://github.com/Vetryn-Labs' },
 ];
 

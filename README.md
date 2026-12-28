@@ -9,7 +9,7 @@ Tecnologia que cabe em um clique. A Vetryn Labs é uma software house que cria s
 
 Este repositório guarda o site da empresa e os arquivos da marca.
 
-**[Falar no WhatsApp](https://wa.me/5554984364122)** · [vetrynlabs@gmail.com](mailto:vetrynlabs@gmail.com) · [Instagram](https://instagram.com/vetrynlabs) · [LinkedIn](https://www.linkedin.com/in/vetrynlabs/)
+**[Falar no WhatsApp](https://wa.me/5554984364122)** · [contato@vetrynlabs.com.br](mailto:contato@vetrynlabs.com.br) · [Instagram](https://instagram.com/vetrynlabs) · [LinkedIn](https://www.linkedin.com/company/vetrynlabs/)
 
 ![Primeira tela do site: uma tecla verde com a letra V na frente das palavras Um clique](docs/abertura.webp)
 
