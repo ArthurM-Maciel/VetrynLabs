@@ -22,6 +22,27 @@ test('a página abre, percorre todas as cenas e não quebra nada', async ({ page
   expect(problemas).toEqual([])
 })
 
+test('a palavra gigante da abertura é pintada em todos os apertos', async ({ page }) => {
+  test.setTimeout(90_000) // sem placa de vídeo, como no GitHub, a tecla 3D deixa cada foto lenta
+  await page.goto('/')
+  await expect(page.locator('.abertura.aberta')).toBeAttached({ timeout: 20_000 })
+  for (const mundo of ['inicio', 'contrata', 'entrega', 'compra', 'inicio']) {
+    await expect(page.locator('.abertura')).toHaveAttribute('data-mundo', mundo)
+    const palavra = page.locator('.camada.viva .palavra')
+    await expect(palavra).toHaveCount(1)
+    const letra = palavra.locator('b').first()
+    await expect.poll(() => letra.evaluate((l) => l.getAnimations().length)).toBe(0)
+    // a mesma foto, com e sem a palavra: se saírem iguais, ela não estava na tela
+    const { x, y, width, height } = await letra.boundingBox(), clip = { x, y: y + height * 0.2, width, height: height * 0.3 }
+    const com = await page.screenshot({ clip })
+    await palavra.evaluate((p) => { p.style.visibility = 'hidden' })
+    const sem = await page.screenshot({ clip })
+    await palavra.evaluate((p) => { p.style.visibility = '' })
+    expect(com.equals(sem), `a palavra de "${mundo}" sumiu`).toBe(false)
+    await page.locator('.aperta').click({ delay: 60 })
+  }
+})
+
 test('os casos se revelam com a rolagem', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('#carga')).toHaveCount(0, { timeout: 20_000 })

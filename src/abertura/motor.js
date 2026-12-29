@@ -40,11 +40,18 @@ export function ligaAbertura(palco) {
   const fim = () => 1.12 * Math.max(alcance(0, 0), alcance(W, 0), alcance(0, H), alcance(W, H));
   const chega = (x, y, dura, max) => { const e = limita((alcance(x, y) - 0.9) / (max - 0.9), 0, 1); return ATRASO + dura * (1 - Math.sqrt(1 - e)); };
   const ATRASO = 90;
+  // o salto parte de quase zero, nunca de zero: o Safari pode não pintar de volta uma camada que nasceu sem altura
   const salto = [
-    { transform: 'scale(1, 0)', easing: 'cubic-bezier(.2,.7,.3,1)' }, { transform: 'scale(.97, 1.13)', offset: 0.42, easing: 'cubic-bezier(.4,0,.5,1)' },
+    { transform: 'scale(1, .001)', easing: 'cubic-bezier(.2,.7,.3,1)' }, { transform: 'scale(.97, 1.13)', offset: 0.42, easing: 'cubic-bezier(.4,0,.5,1)' },
     { transform: 'scale(1.012, .965)', offset: 0.7, easing: 'ease-in-out' }, { transform: 'none' },
   ];
-  const entraLetra = (c, i, quando) => c.letras[i].animate(salto, { duration: 560, delay: quando, fill: 'backwards' });
+  // no fim do salto, e na volta para a aba, a palavra é pintada de novo do zero. É no mesmo quadro, então ninguém vê
+  const repinta = (c) => { if (morto || !c.el.classList.contains('viva')) return; c.palavra.style.display = 'none'; void c.palavra.offsetHeight; c.palavra.style.display = ''; };
+  const entraLetra = (c, i, quando) => {
+    const a = c.letras[i].animate(salto, { duration: 560, delay: quando, fill: 'backwards' });
+    a.onfinish = () => { if (c.letras.every((l) => l.getAnimations().every((x) => x.playState === 'finished'))) repinta(c); };
+    return a;
+  };
 
   function vaiPara(n) {
     const m = mundos[n], c = camadas[n], agora = performance.now(), dura = agora - ultima < 420 ? 430 : 920; ultima = agora; atual = n;
@@ -105,6 +112,9 @@ export function ligaAbertura(palco) {
   em(window, 'keydown', (e) => { if (!serve(e)) return; e.preventDefault(); if (e.repeat) return; teclado = true; aperta(); }); em(window, 'keyup', (e) => { if (teclado) { teclado = false; if (e.key === ' ') e.preventDefault(); solta(); } }); em(window, 'blur', () => { teclado = false; solta(); });
   em(palco, 'pointermove', (e) => { if (e.pointerType !== 'mouse' || pouco.matches) return; olho.mx = (0.5 - e.clientX / innerWidth) * 0.16; olho.my = (e.clientY / innerHeight - 0.5) * -0.08; acorda(); });
   em(botao, 'pointerenter', (e) => { if (e.pointerType === 'mouse' && !apertou && !pouco.matches) { meta = Math.max(rolado, 0.07); acorda(); } }); em(botao, 'pointerleave', () => { if (!apertou) { meta = rolado; acorda(); } });
+
+  const voltou = () => { if (aberta && !document.hidden) repinta(camadas[atual]); };
+  em(document, 'visibilitychange', voltou); em(window, 'pageshow', voltou);
 
   // fora da tela a tecla descansa: nem o V do teclado nem a cutucada valem
   const olheiro = new IntersectionObserver(([v]) => { naTela = v.isIntersecting; }, { threshold: 0.35 }); olheiro.observe(palco);

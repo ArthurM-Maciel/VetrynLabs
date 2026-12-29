@@ -32,7 +32,7 @@ conferência falhar, volta sozinha à versão anterior.
 Na sua máquina, antes do PR:
 
 ```bash
-npx playwright install chromium   # só na primeira vez
+npx playwright install chromium webkit # só na primeira vez
 npm run verificar
 ```
 
