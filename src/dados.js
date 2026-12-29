@@ -1,5 +1,6 @@
 // Tudo o que é texto, link ou lista e pode mudar com o tempo mora aqui.
-export const whatsapp = (texto) => `https://wa.me/5554984364122${texto ? `?text=${encodeURIComponent(texto)}` : ''}`;
+// A mesma mensagem está escrita nos dois links do index.html, que aparecem antes de o site abrir.
+export const whatsapp = (texto = 'Oi, Vetryn! Vim pelo site e quero saber mais.') => `https://wa.me/5554984364122?text=${encodeURIComponent(texto)}`;
 
 export const contatos = [
   { nome: 'WhatsApp', href: whatsapp() },
@@ -45,6 +46,7 @@ export const projetos = {
   ferrari: { nome: 'Ferrari 458 Spider', texto: 'O carro em 3D se apresenta conforme você rola', href: 'https://enzoxavierrr.github.io/ferrari-page/', foto: '/portfolio/ferrari', video: true },
   aljoale: { nome: 'Aljoale', texto: 'Site que apresenta uma transportadora de químicos e o que ela faz', href: 'https://aljoale-page.vercel.app/', foto: '/portfolio/aljoale', video: true },
   gume: { nome: 'Gume', texto: 'Site de barbearia com agendamento e a agenda do dono', href: 'https://gume-page.vercel.app/', foto: '/portfolio/gume', video: true },
+  geada: { nome: 'Pousada Geada', texto: 'Site de pousada com as fotos de cada quarto e a escolha das datas', href: 'https://geada-page.vercel.app/', foto: '/portfolio/geada', video: true },
   pagbank: { nome: 'PagBank', texto: 'A nossa versão do site de um banco digital', href: 'https://enzoxavierrr.com.br/pagbank', foto: '/portfolio/pagbank' },
   ohpe: { nome: 'Ohpe', texto: 'Quadro de tarefas que sincroniza na nuvem', href: 'https://ohpe.vercel.app/', foto: '/portfolio/ohpe' },
 };
