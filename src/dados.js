@@ -1,5 +1,6 @@
 // Tudo o que é texto, link ou lista e pode mudar com o tempo mora aqui.
-export const whatsapp = (texto) => `https://wa.me/5554984364122${texto ? `?text=${encodeURIComponent(texto)}` : ''}`;
+// A mesma mensagem está escrita nos dois links do index.html, que aparecem antes de o site abrir.
+export const whatsapp = (texto = 'Oi, Vetryn! Vim pelo site e quero saber mais.') => `https://wa.me/5554984364122?text=${encodeURIComponent(texto)}`;
 
 export const contatos = [
   { nome: 'WhatsApp', href: whatsapp() },
