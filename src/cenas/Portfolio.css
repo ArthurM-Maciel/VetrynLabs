@@ -19,8 +19,8 @@
 .projeto b { justify-self: start; margin-top: calc(26 * var(--u)); font-size: var(--sub); font-weight: 700; line-height: 1.25; }
 .projeto-texto { margin-top: .5em; opacity: .82; text-wrap: balance; }
 
-/* o lugar do próximo projeto: uma faixa na largura das duas colunas */
-.vaga { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5em; margin-top: calc(120 * var(--u)); padding: calc(44 * var(--u)); border: 2px dashed color-mix(in srgb, var(--menta) 70%, transparent); border-radius: calc(18 * var(--u)); text-decoration: none; transition: background .3s linear; }
+/* o lugar do próximo projeto: mesmo tamanho das fotos */
+.vaga { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 1.5em; aspect-ratio: 1440 / 833; margin-top: calc(120 * var(--u)); padding: calc(44 * var(--u)); border: 2px dashed color-mix(in srgb, var(--menta) 70%, transparent); border-radius: calc(18 * var(--u)); text-decoration: none; transition: background .3s linear; }
 .vaga:hover { background: var(--floresta); }
 .vaga .frase { color: var(--menta); }
 
@@ -32,10 +32,10 @@
   .ressalva { max-width: none; margin-top: 16px; padding: 0; text-align: left; line-height: 1.36; }
   .projetos { display: flex; flex-direction: column; margin-top: 40px; }
   .coluna-a, .coluna-b { display: contents; }
-  .audi { order: 1; } .ferrari { order: 2; } .aljoale { order: 3; } .gume { order: 4; } .pagbank { order: 5; } .ohpe { order: 6; } .vaga { order: 7; }
+  .audi { order: 1; } .ferrari { order: 2; } .aljoale { order: 3; } .gume { order: 4; } .geada { order: 5; } .pagbank { order: 6; } .ohpe { order: 7; } .vaga { order: 8; }
   .projeto + .projeto, .projeto { margin: 0 0 48px; }
   .projeto-foto { border-radius: 12px; }
   .projeto b { margin-top: 16px; font-size: 1.25rem; }
   .projeto-texto { margin-top: 5px; line-height: 1.36; }
-  .vaga { flex-direction: column; align-items: flex-start; gap: 26px; margin-top: 8px; padding: 26px 22px; border-radius: 14px; }
+  .vaga { aspect-ratio: auto; gap: 26px; margin-top: 8px; padding: 26px 22px; border-radius: 14px; }
 }

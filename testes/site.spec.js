@@ -33,9 +33,13 @@ test('os casos se revelam com a rolagem', async ({ page }) => {
   }
 })
 
-test('o WhatsApp está ao alcance', async ({ page }) => {
+test('o WhatsApp está ao alcance e já abre com mensagem', async ({ page, request }) => {
+  const antesDeAbrir = (await (await request.get('/')).text()).match(/https:\/\/wa\.me\/[^"]*/g)
   await page.goto('/')
-  await expect(page.locator('#root a[href^="https://wa.me/"]').first()).toBeAttached()
+  const links = page.locator('#root a[href^="https://wa.me/"]')
+  await expect(links.first()).toBeAttached()
+  const naPagina = await links.evaluateAll((as) => as.map((a) => a.href))
+  for (const link of [...antesDeAbrir, ...naPagina]) expect(new URL(link).searchParams.get('text')).toContain('Oi, Vetryn!')
 })
 
 test('cabeçalhos, 404 e vídeo saem como em produção', async ({ request }) => {
