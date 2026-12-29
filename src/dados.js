@@ -53,10 +53,10 @@ export const projetos = {
 
 // sistemas fechados: a gente conta o que resolveu, sem nome de cliente, tela nem dado
 export const casos = [
-  { setor: 'Segurança pública', nome: 'Da planilha ao painel', antes: 'As informações de todas as unidades ficavam em planilhas de Excel.', agora: 'A chefia acompanha viaturas, apreensões e ocorrências em um só lugar, no computador ou no celular.' },
-  { setor: 'Ragro, entrega de alimentos', nome: 'Da horta até a porta', antes: 'O pequeno produtor dependia da feira ou da fruteira, e quem queria comida fresca tinha que ir até lá.', agora: 'A pessoa compra de quem planta e recebe em casa, com a entrega planejada.' },
-  { setor: 'Mercado varejista', nome: 'Acesso em um comando', antes: 'Com muita gente entrando e saindo, criar e cortar acessos era uma tarefa sem fim.', agora: 'O RH dá um comando, e o acesso aos sistemas e às instalações é criado ou cortado.' },
-  { setor: 'Equipe de TI', nome: 'Cada coisa com seu dono', antes: 'Eram muitos fones, monitores e computadores, espalhados por muita gente.', agora: 'A TI sabe o que está com quem, com patrimônio e termo de responsabilidade em dia.' },
+  { setor: 'Segurança pública', nome: 'Da planilha ao painel', antes: 'Tudo morava em planilhas de Excel. Muitas planilhas de Excel.', agora: 'Viaturas, apreensões e ocorrências num lugar só. Dá para ver até do celular.' },
+  { setor: 'Ragro, entrega de alimentos', nome: 'Da horta até a porta', antes: 'Quem planta dependia da feira. Quem queria comida fresca tinha que ir até lá.', agora: 'Você pede direto para quem planta, e chega fresquinho na sua porta.' },
+  { setor: 'Mercado varejista', nome: 'Acesso em um comando', antes: 'Era gente entrando e saindo toda hora, e uma fila de acessos para criar e cortar.', agora: 'O RH dá um comando e pronto: acesso criado ou cortado, do sistema à porta.' },
+  { setor: 'Equipe de TI', nome: 'Cada coisa com seu dono', antes: 'Fone, monitor, computador... e a eterna pergunta: com quem está?', agora: 'A TI sabe na hora quem está com o quê. Até o termo de responsabilidade fica em dia.' },
 ];
 
 export const passos = [

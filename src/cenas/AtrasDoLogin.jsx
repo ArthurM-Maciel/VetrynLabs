@@ -28,7 +28,7 @@ export default function AtrasDoLogin() {
       <div className="palco">
         <div className="miolo">
           <h2><span className="sr" id="t-casos">Atrás do login</span><Cartaz sobe r={4.992} palavras={[{ t: 'ATRÁS', c: .469 }, { t: 'DO', c: .469 }, { t: 'LOGIN', c: .5147 }]} /></h2>
-          <p className="sub casos-guia">Estes sistemas são fechados, só entra quem tem senha. Então a gente conta o que eles resolveram.</p>
+          <p className="sub casos-guia">A senha a gente não pode te dar. Mas a história, a gente conta.</p>
           <ul className="casos-lista" ref={lista}>
             {casos.map((c) => (
               <li key={c.nome}>
