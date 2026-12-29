@@ -7,6 +7,7 @@ import NaoClique from './cenas/NaoClique';
 import AquiSim from './cenas/AquiSim';
 import Servicos from './cenas/Servicos';
 import Portfolio from './cenas/Portfolio';
+import AtrasDoLogin from './cenas/AtrasDoLogin';
 import AntesDoClique from './cenas/AntesDoClique';
 import DoOutroLado from './cenas/DoOutroLado';
 import SuaVez from './cenas/SuaVez';
@@ -24,6 +25,7 @@ export default function App() {
         <AquiSim />
         <Servicos pede={pede} />
         <Portfolio />
+        <AtrasDoLogin />
         <AntesDoClique />
         <DoOutroLado />
         <SuaVez pedido={pedido} pede={pede} />
