@@ -23,6 +23,7 @@ test('a página abre, percorre todas as cenas e não quebra nada', async ({ page
 })
 
 test('a palavra gigante da abertura é pintada em todos os apertos', async ({ page }) => {
+  test.setTimeout(90_000) // sem placa de vídeo, como no GitHub, a tecla 3D deixa cada foto lenta
   await page.goto('/')
   await expect(page.locator('.abertura.aberta')).toBeAttached({ timeout: 20_000 })
   for (const mundo of ['inicio', 'contrata', 'entrega', 'compra', 'inicio']) {
