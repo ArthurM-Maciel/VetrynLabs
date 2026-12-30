@@ -47,6 +47,7 @@ export const projetos = {
   aljoale: { nome: 'Aljoale', texto: 'Site que apresenta uma transportadora de químicos e o que ela faz', href: 'https://aljoale-page.vercel.app/', foto: '/portfolio/aljoale', video: true },
   gume: { nome: 'Gume', texto: 'Site de barbearia com agendamento e a agenda do dono', href: 'https://gume-page.vercel.app/', foto: '/portfolio/gume', video: true },
   geada: { nome: 'Pousada Geada', texto: 'Site de pousada com as fotos de cada quarto e a escolha das datas', href: 'https://geada-page.vercel.app/', foto: '/portfolio/geada', video: true },
+  beira: { nome: 'Beira Piscinas', texto: 'Site de piscinas em que você desenha a sua e vê quantos litros cabem', href: 'https://beira-page.vercel.app/', foto: '/portfolio/beira', video: true },
   pagbank: { nome: 'PagBank', texto: 'A nossa versão do site de um banco digital', href: 'https://enzoxavierrr.com.br/pagbank', foto: '/portfolio/pagbank' },
   ohpe: { nome: 'Ohpe', texto: 'Quadro de tarefas que sincroniza na nuvem', href: 'https://ohpe.vercel.app/', foto: '/portfolio/ohpe' },
 };
